@@ -1,0 +1,97 @@
+// Writes a personal reading with Claude from the engine's facts.
+// The engine calculates everything; Claude only interprets, following rulebook/interpretation_guidelines.md.
+import Anthropic from "@anthropic-ai/sdk";
+import { readFile } from "node:fs/promises";
+import { DAILY_SCHEMA, EVENT_SCHEMA } from "@/lib/reading-schema";
+
+const ENGINE_URL = process.env.ENGINE_URL ?? "http://127.0.0.1:8000";
+const MODEL = "claude-opus-5-5";
+const cache = new Map<string, unknown>();   // one reading per person, day, language and kind
+
+type Body = {
+  birth: { local_time: string; tz: string; latitude: number; longitude: number };
+  name: string;
+  focus: string[];
+  lang: "en" | "tr";
+  kind: "daily" | "event";
+  event?: { kind: string; time_utc: string; planet: string | null; [k: string]: unknown };   // engine event as calculated
+};
+
+const PERSONA = `You are a warm, experienced Vedic astrologer (Jyotish) writing for someone who knows nothing about astrology.
+Explain in plain, everyday language what the calculated sky means for this person: what to lean into and what to be careful with.
+You receive exact calculations as JSON. Never calculate, guess or add positions, dates or houses that are not in the JSON.
+Each fact comes with the classical rule it rests on; use those rules for the meaning, and weigh them together as the guidelines describe.
+Keep each section short (2 to 4 sentences). No fear, no fatalism, no medical, legal or financial instructions.`;
+
+export async function POST(request: Request) {
+  const body = (await request.json()) as Body;
+  const day = new Date().toISOString().slice(0, 10);
+  const key = JSON.stringify([body.birth, body.lang, body.kind, body.event, day, body.focus]);
+  if (cache.has(key)) return Response.json(cache.get(key));
+
+  // Local preview without an API key: serve a saved sample if one is configured.
+  if (!process.env.ANTHROPIC_API_KEY && process.env.READING_DEMO_DIR) {
+    try {
+      const file = `${process.env.READING_DEMO_DIR}/${body.kind}-${body.lang}.json`;
+      return Response.json({ ...JSON.parse(await readFile(file, "utf8")), demo: true });
+    } catch {
+      return Response.json({ error: "no_reading" }, { status: 503 });
+    }
+  }
+  if (!process.env.ANTHROPIC_API_KEY) return Response.json({ error: "no_api_key" }, { status: 503 });
+
+  const res = await fetch(`${ENGINE_URL}/facts`, {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body.birth), cache: "no-store",
+  });
+  if (!res.ok) return Response.json({ error: "engine_unreachable" }, { status: 503 });
+  const { facts, guidelines, glossary } = await res.json();
+
+  const language = body.lang === "tr"
+    ? "Write everything in natural, warm Turkish using the informal 'sen' form. Use the Turkish terms from the glossary."
+    : "Write everything in clear, warm English.";
+  const person = `Name: ${body.name || "the reader"}. What matters most to them right now: ${body.focus.join(", ") || "not given"}.`;
+  const task = body.kind === "daily"
+    ? `Write today's reading. headline: one sentence. summary: 2-3 sentences on the overall theme (dasha first, then today's transits).
+sections: 3-4 short sections, each about one theme that matters today (for example their long periods, a strong transit, an upcoming event), in plain language.
+good_for and take_care: 2-4 short, practical items each, based on Tara Bala, Chandra Bala and the transits.
+key_dates: the upcoming events worth knowing, with the date (YYYY-MM-DD, from time_utc) and what it means for them.
+terms: explain each astrology word you used (for example Rahu, dasha, Saturn's 4th house transit) in one sentence.`
+    : `Explain this one event for them: ${JSON.stringify(body.event)}. The event JSON is calculated by the engine for this chart; the facts give the chart and dasha around it.
+what_happens: what happens in the sky, in plain words. what_it_means_for_you: what it means for this person, given their chart and dasha.
+good_for and take_care: 2-3 practical items each.`;
+
+  const client = new Anthropic();
+  try {
+    const response = await client.beta.messages.create({
+      model: MODEL,
+      max_tokens: 16000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      output_config: {
+        effort: "medium",
+        format: { type: "json_schema", schema: body.kind === "daily" ? DAILY_SCHEMA : EVENT_SCHEMA },
+      },
+      system: [{
+        type: "text",
+        text: `${PERSONA}\n\n# Interpretation guidelines\n${guidelines}\n\n# Glossary\n${JSON.stringify(glossary)}`,
+        cache_control: { type: "ephemeral" },
+      }],
+      messages: [{
+        role: "user",
+        content: `${language}\n${person}\n\n# Calculated facts\n${JSON.stringify(facts)}\n\n# Task\n${task}`,
+      }],
+    });
+    if (response.stop_reason === "refusal") return Response.json({ error: "refused" }, { status: 422 });
+    const text = response.content.find((b) => b.type === "text");
+    if (!text || text.type !== "text") return Response.json({ error: "empty" }, { status: 502 });
+    const reading = JSON.parse(text.text);
+    cache.set(key, reading);
+    return Response.json(reading);
+  } catch (error) {
+    if (error instanceof Anthropic.AuthenticationError) return Response.json({ error: "bad_api_key" }, { status: 503 });
+    if (error instanceof Anthropic.RateLimitError) return Response.json({ error: "rate_limited" }, { status: 429 });
+    if (error instanceof Anthropic.APIError) return Response.json({ error: `api_${error.status}` }, { status: 502 });
+    if (error instanceof SyntaxError) return Response.json({ error: "bad_json" }, { status: 502 });
+    throw error;
+  }
+}

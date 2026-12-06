@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useProfile } from "@/lib/profile";
 import { useEngine } from "@/lib/useEngine";
 import { t } from "@/lib/i18n";
+import { ExplainEvent } from "@/components/Reading";
 import { eventFlags, eventTitle, eventWhere } from "@/lib/events";
 import type { AstroEvent } from "@/lib/types";
 import { Card, Loading, Pill } from "@/components/Card";
@@ -56,6 +57,7 @@ export default function Calendar() {
                   <p>{eventTitle(e, lang)}</p>
                   <p className="text-xs text-mist">{eventWhere(e, lang)}</p>
                   <div className="mt-1 flex flex-wrap gap-1">{eventFlags(e, lang).map((f) => <Pill key={f} tone="gold">{f}</Pill>)}</div>
+                  <ExplainEvent event={e} />
                 </div>
                 <div className="text-right">
                   <Pill tone={scoreTone[e.score]}>{scoreLabel[e.score]}</Pill>

@@ -7,6 +7,7 @@ import { ordinal, planet, PLANETS, sign } from "@/lib/astro";
 import { eventFlags, eventTitle, eventWhere } from "@/lib/events";
 import type { AstroEvent, Chart, TransitReport } from "@/lib/types";
 import { Card, Loading, Pill } from "@/components/Card";
+import { DailyReadingCard, ExplainEvent } from "@/components/Reading";
 
 const ORDER = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"];
 
@@ -37,6 +38,8 @@ export default function Today() {
         <h1 className="font-serif text-3xl">{s.todayTitle}{tr.profile?.name ? `, ${tr.profile.name}` : ""}</h1>
       </div>
 
+      <DailyReadingCard />
+
       <div className="grid gap-6 md:grid-cols-3">
         <Card title={s.dayQuality} className="md:col-span-2">
           <div className="flex flex-wrap gap-6">
@@ -54,7 +57,6 @@ export default function Today() {
             </div>
           </div>
           {r.daily.chandrashtama && <p className="mt-4 text-warn">{s.chandrashtama}</p>}
-          <p className="mt-5 rounded-xl border border-dashed border-line p-3 text-sm text-mist">{s.readingSoon}</p>
         </Card>
 
         <Card title={s.activePeriods}>
@@ -109,6 +111,7 @@ export default function Today() {
                 <p>{eventTitle(e, lang)}</p>
                 <p className="text-xs text-mist">{eventWhere(e, lang)}</p>
                 <div className="mt-1 flex flex-wrap gap-1">{eventFlags(e, lang).map((f) => <Pill key={f} tone="gold">{f}</Pill>)}</div>
+                <ExplainEvent event={e} />
               </div>
             </li>
           ))}

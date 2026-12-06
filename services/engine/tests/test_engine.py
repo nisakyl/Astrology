@@ -78,3 +78,13 @@ def test_ayanamsa_is_applied_in_worker_threads():
     with ThreadPoolExecutor(1) as pool:
         value = pool.submit(eph.ayanamsa, jd).result()
     assert abs(value - 23.857) < 0.01
+
+
+def test_facts_for_reading_prompt():
+    from engine import facts
+    c = chart.build(J2000, "UTC", 51.48, 0.0)
+    f = facts.build(c, datetime(2026, 12, 6, tzinfo=timezone.utc))
+    assert f["dasha"]["mahadasha"] and f["dasha"]["antardasha"]
+    assert len(f["transits"]["planets"]) == 9
+    assert all(p["classical_keywords"] for p in f["transits"]["planets"])
+    assert "Ground rules" in facts.guidelines()

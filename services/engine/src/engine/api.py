@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from . import chart as chart_mod, events, gochara
+from . import chart as chart_mod, events, facts, gochara
 
 app = FastAPI(title="Jyotish engine", version="0.1.0")
 
@@ -34,3 +34,10 @@ def transits(b: Birth, when: datetime | None = None):
 @app.post("/calendar")
 def calendar(b: Birth, days: int = 365):
     return [asdict(e) for e in events.calendar(_chart(b), datetime.now(timezone.utc), days)]
+
+
+@app.post("/facts")
+def reading_facts(b: Birth, when: datetime | None = None):
+    """Everything the reading prompt may use, plus the interpretation guidelines and glossary."""
+    now = when or datetime.now(timezone.utc)
+    return {"facts": facts.build(_chart(b), now), "guidelines": facts.guidelines(), "glossary": facts.glossary()}
