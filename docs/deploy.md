@@ -12,7 +12,8 @@ One Vercel project serves both parts, configured in `/vercel.json` (Vercel Servi
 2. vercel.com → sign up with GitHub → Add New → Project → import `nisakyl/Astrology`.
    Keep **Root Directory** as the repository root (do not pick `apps/web`), so `vercel.json` is used.
 3. Environment variables (Settings → Environment Variables):
-   - `ANTHROPIC_API_KEY`: from console.anthropic.com → API keys. Needed for written readings.
+   - `ANTHROPIC_API_KEY`: from console.anthropic.com → API keys ("Somewhere else"). Needed for written readings.
+   - `READING_MODEL` (optional): defaults to `claude-haiku-5-5` (well under a cent per reading). `claude-opus-5-5` gives deeper readings at about 6 cents each.
 4. Deploy. Every push to `main` deploys again; pull requests get preview links.
 
 ## Notes

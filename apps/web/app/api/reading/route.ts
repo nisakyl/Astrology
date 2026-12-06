@@ -5,7 +5,10 @@ import { readFile } from "node:fs/promises";
 import { DAILY_SCHEMA, EVENT_SCHEMA } from "@/lib/reading-schema";
 
 import { ENGINE_URL } from "@/lib/engine-url";
-const MODEL = "claude-opus-5-5";
+// Haiku 5.5 by default: a daily reading costs well under a cent. Set READING_MODEL=claude-opus-5-5 for the deepest readings.
+const MODEL = process.env.READING_MODEL ?? "claude-haiku-5-5";
+// Server-side refusal fallbacks exist for Opus/Sonnet; Haiku 5.5 rejects the field.
+const FALLBACK = MODEL.startsWith("claude-haiku") ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const };
 const cache = new Map<string, unknown>();   // one reading per person, day, language and kind
 
 type Body = {
@@ -65,8 +68,7 @@ good_for and take_care: 2-3 practical items each.`;
     const response = await client.beta.messages.create({
       model: MODEL,
       max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
+      ...FALLBACK,
       output_config: {
         effort: "medium",
         format: { type: "json_schema", schema: body.kind === "daily" ? DAILY_SCHEMA : EVENT_SCHEMA },
