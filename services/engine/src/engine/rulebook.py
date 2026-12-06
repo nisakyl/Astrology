@@ -2,9 +2,15 @@
 from functools import lru_cache
 from pathlib import Path
 
+import os
+
 import yaml
 
-RULEBOOK_DIR = Path(__file__).resolve().parents[4] / "rulebook"
+_HERE = Path(__file__).resolve()
+# Repo checkout: <repo>/rulebook. Deployed engine (Vercel): copied next to the service as services/engine/rulebook.
+_CANDIDATES = [Path(os.environ["RULEBOOK_DIR"])] if os.environ.get("RULEBOOK_DIR") else []
+_CANDIDATES += [_HERE.parents[4] / "rulebook", _HERE.parents[2] / "rulebook"]
+RULEBOOK_DIR = next((p for p in _CANDIDATES if (p / "basics.yaml").exists()), _CANDIDATES[0])
 
 
 @lru_cache(maxsize=None)

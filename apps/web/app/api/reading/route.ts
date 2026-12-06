@@ -4,7 +4,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { readFile } from "node:fs/promises";
 import { DAILY_SCHEMA, EVENT_SCHEMA } from "@/lib/reading-schema";
 
-const ENGINE_URL = process.env.ENGINE_URL ?? "http://127.0.0.1:8000";
+import { ENGINE_URL } from "@/lib/engine-url";
 const MODEL = "claude-opus-5-5";
 const cache = new Map<string, unknown>();   // one reading per person, day, language and kind
 

@@ -127,9 +127,9 @@ def _eclipses(jd0: float, jd1: float) -> list[tuple[str | None, float, str, str]
         jd = jd0
         while True:
             if solar:
-                res, tret = swe.sol_eclipse_when_glob(jd, _eph_flag())
+                res, tret = swe.sol_eclipse_when_glob(jd, _eph_flag())[:2]
             else:
-                res, tret = swe.lun_eclipse_when(jd, _eph_flag())
+                res, tret = swe.lun_eclipse_when(jd, _eph_flag())[:2]
             t = tret[0]
             if t > jd1:
                 break
