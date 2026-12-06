@@ -17,6 +17,7 @@ type Body = {
   focus: string[];
   lang: "en" | "tr";
   kind: "daily" | "event";
+  mode?: "prompt";   // return the prompt text instead of calling Claude
   event?: { kind: string; time_utc: string; planet: string | null; [k: string]: unknown };   // engine event as calculated
 };
 
@@ -26,27 +27,12 @@ You receive exact calculations as JSON. Never calculate, guess or add positions,
 Each fact comes with the classical rule it rests on; use those rules for the meaning, and weigh them together as the guidelines describe.
 Keep each section short (2 to 4 sentences). No fear, no fatalism, no medical, legal or financial instructions.`;
 
-export async function POST(request: Request) {
-  const body = (await request.json()) as Body;
-  const day = new Date().toISOString().slice(0, 10);
-  const key = JSON.stringify([body.birth, body.lang, body.kind, body.event, day, body.focus]);
-  if (cache.has(key)) return Response.json(cache.get(key));
-
-  // Local preview without an API key: serve a saved sample if one is configured.
-  if (!process.env.ANTHROPIC_API_KEY && process.env.READING_DEMO_DIR) {
-    try {
-      const file = `${process.env.READING_DEMO_DIR}/${body.kind}-${body.lang}.json`;
-      return Response.json({ ...JSON.parse(await readFile(file, "utf8")), demo: true });
-    } catch {
-      return Response.json({ error: "no_reading" }, { status: 503 });
-    }
-  }
-  if (!process.env.ANTHROPIC_API_KEY) return Response.json({ error: "no_api_key" }, { status: 503 });
-
+// Builds the system and user prompt from the engine's facts. Shared by the API call and the "Ask Claude" copy.
+async function buildPrompt(body: Body) {
   const res = await fetch(`${ENGINE_URL}/facts`, {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body.birth), cache: "no-store",
   });
-  if (!res.ok) return Response.json({ error: "engine_unreachable" }, { status: 503 });
+  if (!res.ok) return null;
   const { facts, guidelines, glossary } = await res.json();
 
   const language = body.lang === "tr"
@@ -62,6 +48,41 @@ terms: explain each astrology word you used (for example Rahu, dasha, Saturn's 4
     : `Explain this one event for them: ${JSON.stringify(body.event)}. The event JSON is calculated by the engine for this chart; the facts give the chart and dasha around it.
 what_happens: what happens in the sky, in plain words. what_it_means_for_you: what it means for this person, given their chart and dasha.
 good_for and take_care: 2-3 practical items each.`;
+  return {
+    system: `${PERSONA}\n\n# Interpretation guidelines\n${guidelines}\n\n# Glossary\n${JSON.stringify(glossary)}`,
+    user: `${language}\n${person}\n\n# Calculated facts\n${JSON.stringify(facts)}\n\n# Task\n${task}`,
+  };
+}
+
+const CHAT_FORMAT = `\n\n# Format\nThis is a chat, not an app: write the reading as a readable message with a headline, short sections with headings, bullet lists for the practical items and dates, and a short glossary at the end. Do not output JSON.`;
+
+export async function POST(request: Request) {
+  const body = (await request.json()) as Body;
+
+  // "Ask Claude": return the full prompt as text, to paste into claude.ai (free with the person's own subscription).
+  if (body.mode === "prompt") {
+    const p = await buildPrompt(body);
+    if (!p) return Response.json({ error: "engine_unreachable" }, { status: 503 });
+    return Response.json({ prompt: `${p.system}\n\n---\n\n${p.user}${CHAT_FORMAT}` });
+  }
+
+  const day = new Date().toISOString().slice(0, 10);
+  const key = JSON.stringify([body.birth, body.lang, body.kind, body.event, day, body.focus]);
+  if (cache.has(key)) return Response.json(cache.get(key));
+
+  // Local preview without an API key: serve a saved sample if one is configured.
+  if (!process.env.ANTHROPIC_API_KEY && process.env.READING_DEMO_DIR) {
+    try {
+      const file = `${process.env.READING_DEMO_DIR}/${body.kind}-${body.lang}.json`;
+      return Response.json({ ...JSON.parse(await readFile(file, "utf8")), demo: true });
+    } catch {
+      return Response.json({ error: "no_reading" }, { status: 503 });
+    }
+  }
+  if (!process.env.ANTHROPIC_API_KEY) return Response.json({ error: "no_api_key" }, { status: 503 });
+
+  const prompt = await buildPrompt(body);
+  if (!prompt) return Response.json({ error: "engine_unreachable" }, { status: 503 });
 
   const client = new Anthropic();
   try {
@@ -75,12 +96,12 @@ good_for and take_care: 2-3 practical items each.`;
       },
       system: [{
         type: "text",
-        text: `${PERSONA}\n\n# Interpretation guidelines\n${guidelines}\n\n# Glossary\n${JSON.stringify(glossary)}`,
+        text: prompt.system,
         cache_control: { type: "ephemeral" },
       }],
       messages: [{
         role: "user",
-        content: `${language}\n${person}\n\n# Calculated facts\n${JSON.stringify(facts)}\n\n# Task\n${task}`,
+        content: prompt.user,
       }],
     });
     if (response.stop_reason === "refusal") return Response.json({ error: "refused" }, { status: 422 });
