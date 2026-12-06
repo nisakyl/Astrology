@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Black, quiet, typographic. One accent (violet), used sparingly. */
+@theme {
+  --color-night: #000000;
+  --color-ink: #0c0c0e;
+  --color-panel: #161618;
+  --color-line: #262629;
+  --color-accent: #b9a6ff;
+  --color-accent-soft: #ddd3ff;
+  --color-violet: #6c4bff;
+  --color-mist: #8e8e96;
+  --color-good: #8fdcb0;
+  --color-warn: #ffad85;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+body {
+  background: var(--color-night);
+  color: #f4f4f5;
+  min-height: 100vh;
+}
+
+h1, h2, .font-display { letter-spacing: -0.03em; }
+
+/* Primary action: the one place with a gradient. */
+.btn-primary {
+  background: linear-gradient(135deg, #6c4bff 0%, #9b6bff 100%);
+  color: white;
+  box-shadow: 0 8px 30px -10px #6c4bffaa;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+
+/* Huge outlined word behind a hero. */
+.ghost-word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  color: transparent;
+  background: linear-gradient(180deg, #ffffff1f 0%, #ffffff00 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+}
+
+/* Sparse, small stars; only on the landing hero. */
+.starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, #fff9 50%, transparent 51%),
+    radial-gradient(1px 1px at 68% 14%, #fff6 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 74%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 58%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 52% 40%, #fff4 50%, transparent 51%);
+  background-size: 520px 520px;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
