@@ -21,22 +21,22 @@ export default function SouthIndianChart({ chart, lang }: { chart: Chart; lang: 
         return (
           <g key={s}>
             <rect x={x * size} y={y * size} width={size} height={size}
-              fill={isLagna ? "#2a2f63" : "#141c40"} stroke="#3a4680" strokeWidth={1.5} />
-            <text x={x * size + 6} y={y * size + 14} fontSize={10} fill="#8f99c9">{sign(s, lang)}</text>
+              fill={isLagna ? "#241a52" : "#0c0c0e"} stroke="#2c2c31" strokeWidth={1.5} />
+            <text x={x * size + 6} y={y * size + 14} fontSize={10} fill="#8e8e96">{sign(s, lang)}</text>
             {isLagna && (
-              <text x={x * size + size - 6} y={y * size + size - 8} textAnchor="end" fontSize={11} fill="#e6c27a">Lagna</text>
+              <text x={x * size + size - 6} y={y * size + size - 8} textAnchor="end" fontSize={11} fill="#b9a6ff">Lagna</text>
             )}
             {(bySign[s] ?? []).map((label, i) => (
               <text key={label} x={x * size + 10 + (i % 2) * 44} y={y * size + 40 + Math.floor(i / 2) * 20}
-                fontSize={15} fill={label.startsWith("Mo") ? "#f3dfb0" : "#eef0fb"} fontFamily="Georgia, serif">
+                fontSize={15} fill={label.startsWith("Mo") ? "#ddd3ff" : "#f4f4f5"} fontFamily="var(--font-inter-tight), sans-serif">
                 {label}
               </text>
             ))}
           </g>
         );
       })}
-      <text x={200} y={190} textAnchor="middle" fontSize={22} fill="#e6c27a" fontFamily="Georgia, serif">Rasi</text>
-      <text x={200} y={214} textAnchor="middle" fontSize={11} fill="#8f99c9">Lahiri · Whole Sign</text>
+      <text x={200} y={190} textAnchor="middle" fontSize={22} fill="#b9a6ff" fontFamily="var(--font-inter-tight), sans-serif">Rasi</text>
+      <text x={200} y={214} textAnchor="middle" fontSize={11} fill="#8e8e96">Lahiri · Whole Sign</text>
     </svg>
   );
 }

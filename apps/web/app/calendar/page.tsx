@@ -29,14 +29,14 @@ export default function Calendar() {
     const key = new Date(e.time_utc).toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: tz });
     months.set(key, [...(months.get(key) ?? []), e]);
   }
-  const scoreTone = { high: "warn", medium: "gold", low: "neutral" } as const;
+  const scoreTone = { high: "warn", medium: "accent", low: "neutral" } as const;
   const scoreLabel = { high: s.scoreHigh, medium: s.scoreMedium, low: s.scoreLow };
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl">{s.calTitle}</h1>
+          <h1 className="font-display text-4xl font-bold sm:text-5xl">{s.calTitle}</h1>
           <p className="mt-1 text-mist">{s.calBody}</p>
         </div>
         <button onClick={() => setAll(!all)} className="rounded-full border border-line px-4 py-1.5 text-sm text-mist hover:text-white">
@@ -48,7 +48,7 @@ export default function Calendar() {
           <ul className="divide-y divide-line/40">
             {evs.map((e) => (
               <li key={e.kind + e.time_utc} className="flex gap-4 py-3">
-                <span className="w-8 text-center text-2xl text-gold">{ICON[e.kind]}</span>
+                <span className="w-8 text-center text-2xl text-accent">{ICON[e.kind]}</span>
                 <div className="w-24 shrink-0 text-sm">
                   <p>{new Date(e.time_utc).toLocaleDateString(locale, { day: "numeric", month: "short", timeZone: tz })}</p>
                   <p className="text-mist">{new Date(e.time_utc).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", timeZone: tz })}</p>
@@ -56,7 +56,7 @@ export default function Calendar() {
                 <div className="flex-1">
                   <p>{eventTitle(e, lang)}</p>
                   <p className="text-xs text-mist">{eventWhere(e, lang)}</p>
-                  <div className="mt-1 flex flex-wrap gap-1">{eventFlags(e, lang).map((f) => <Pill key={f} tone="gold">{f}</Pill>)}</div>
+                  <div className="mt-1 flex flex-wrap gap-1">{eventFlags(e, lang).map((f) => <Pill key={f} tone="accent">{f}</Pill>)}</div>
                   <ExplainEvent event={e} />
                 </div>
                 <div className="text-right">

@@ -6,7 +6,7 @@ import { t } from "@/lib/i18n";
 import type { Place, Profile } from "@/lib/types";
 import { Card } from "@/components/Card";
 
-const input = "w-full rounded-xl border border-line bg-night/70 px-4 py-2.5 text-white outline-none focus:border-gold";
+const input = "w-full rounded-xl border border-line bg-panel px-4 py-2.5 text-white outline-none focus:border-accent";
 
 export default function Onboarding() {
   const { profile, ready } = useProfile();
@@ -42,7 +42,7 @@ function OnboardingForm({ initial }: { initial: Profile | null }) {
 
   return (
     <div className="mx-auto max-w-xl py-6">
-      <h1 className="font-serif text-3xl">{s.onbTitle}</h1>
+      <h1 className="font-display text-4xl font-bold sm:text-5xl">{s.onbTitle}</h1>
       <p className="mt-2 text-mist">{s.onbBody}</p>
       <Card className="mt-6 space-y-5">
         <label className="block">
@@ -81,7 +81,7 @@ function OnboardingForm({ initial }: { initial: Profile | null }) {
           <div className="flex flex-wrap gap-2">
             {Object.entries(s.focusOptions).map(([k, label]) => (
               <button key={k} type="button" onClick={() => toggleFocus(k)}
-                className={`rounded-full border px-3 py-1.5 text-sm ${form.focus.includes(k) ? "border-gold bg-gold/15 text-gold" : "border-line text-mist"}`}>
+                className={`rounded-full border px-3 py-1.5 text-sm ${form.focus.includes(k) ? "border-accent bg-accent/15 text-accent" : "border-line text-mist"}`}>
                 {label}
               </button>
             ))}
@@ -92,14 +92,14 @@ function OnboardingForm({ initial }: { initial: Profile | null }) {
           <div className="flex gap-2">
             {(["en", "tr"] as const).map((l) => (
               <button key={l} type="button" onClick={() => setForm({ ...form, lang: l })}
-                className={`rounded-full border px-4 py-1.5 text-sm ${form.lang === l ? "border-gold bg-gold/15 text-gold" : "border-line text-mist"}`}>
+                className={`rounded-full border px-4 py-1.5 text-sm ${form.lang === l ? "border-accent bg-accent/15 text-accent" : "border-line text-mist"}`}>
                 {l === "en" ? "English" : "Türkçe"}
               </button>
             ))}
           </div>
         </div>
         <button disabled={!valid} onClick={() => { save(form); router.push("/today"); }}
-          className="w-full rounded-full bg-gold py-3 font-medium text-night disabled:opacity-40">
+          className="w-full btn-primary rounded-full py-3 font-medium disabled:opacity-40">
           {s.save}
         </button>
       </Card>

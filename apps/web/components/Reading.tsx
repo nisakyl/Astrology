@@ -75,13 +75,13 @@ export function DailyReadingCard() {
         <div className="space-y-5">
           <Sample show={r.demo} />
           <div>
-            <p className="font-serif text-2xl leading-snug text-gold">{r.headline}</p>
-            <p className="mt-2 leading-relaxed">{r.summary}</p>
+            <p className="font-display text-3xl font-semibold leading-tight sm:text-4xl">{r.headline}</p>
+            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-white/80">{r.summary}</p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {r.sections.map((x) => (
-              <div key={x.title} className="rounded-xl border border-line/60 bg-panel/40 p-4">
-                <p className="mb-1 font-serif text-lg text-gold-soft">{x.title}</p>
+              <div key={x.title} className="rounded-xl border border-line bg-panel p-4">
+                <p className="mb-1 font-display text-lg text-white">{x.title}</p>
                 <p className="text-sm leading-relaxed">{x.body}</p>
               </div>
             ))}
@@ -89,11 +89,11 @@ export function DailyReadingCard() {
           <Lists good={r.good_for} care={r.take_care} />
           {r.key_dates.length > 0 && (
             <div>
-              <p className="mb-2 font-serif text-lg text-gold-soft">{s.keyDates}</p>
+              <p className="mb-2 font-display text-lg text-white">{s.keyDates}</p>
               <ul className="space-y-2">
                 {r.key_dates.map((d) => (
                   <li key={d.date + d.title} className="flex gap-4 text-sm">
-                    <span className="w-16 shrink-0 text-gold">{fmt(d.date)}</span>
+                    <span className="w-16 shrink-0 text-accent">{fmt(d.date)}</span>
                     <span><span className="font-medium">{d.title}.</span> <span className="text-mist">{d.meaning}</span></span>
                   </li>
                 ))}
@@ -102,7 +102,7 @@ export function DailyReadingCard() {
           )}
           {r.terms.length > 0 && (
             <details className="text-sm">
-              <summary className="cursor-pointer text-gold">{s.terms}</summary>
+              <summary className="cursor-pointer text-accent">{s.terms}</summary>
               <dl className="mt-2 space-y-1">
                 {r.terms.map((x) => <div key={x.term}><dt className="inline font-medium">{x.term}: </dt><dd className="inline text-mist">{x.meaning}</dd></div>)}
               </dl>
@@ -120,9 +120,9 @@ function EventBody({ event }: { event: AstroEvent }) {
   if (error) return <Problem error={error} />;
   if (!r) return <p className="animate-pulse text-sm text-mist">{s.readingLoading}</p>;
   return (
-    <div className="space-y-3 rounded-xl border border-line/60 bg-panel/40 p-4 text-sm">
+    <div className="space-y-3 rounded-xl border border-line bg-panel p-4 text-sm">
       <Sample show={r.demo} />
-      <p className="font-serif text-lg text-gold-soft">{r.title}</p>
+      <p className="font-display text-lg text-white">{r.title}</p>
       <p className="leading-relaxed">{r.what_happens}</p>
       <p className="leading-relaxed">{r.what_it_means_for_you}</p>
       <Lists good={r.good_for} care={r.take_care} />
@@ -136,7 +136,7 @@ export function ExplainEvent({ event }: { event: AstroEvent }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="mt-2">
-      <button onClick={() => setOpen(!open)} className="text-xs text-gold hover:underline">{open ? s.hideExplain : s.explain}</button>
+      <button onClick={() => setOpen(!open)} className="text-xs text-accent hover:underline">{open ? s.hideExplain : s.explain}</button>
       {open && <div className="mt-2"><EventBody event={event} /></div>}
     </div>
   );

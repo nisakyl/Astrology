@@ -35,7 +35,7 @@ export default function Today() {
     <div className="space-y-6">
       <div>
         <p className="text-sm text-mist">{dateFmt.format(now)}</p>
-        <h1 className="font-serif text-3xl">{s.todayTitle}{tr.profile?.name ? `, ${tr.profile.name}` : ""}</h1>
+        <h1 className="mt-1 font-display text-4xl font-bold sm:text-5xl">{s.todayTitle}{tr.profile?.name ? `, ${tr.profile.name}` : ""}</h1>
       </div>
 
       <DailyReadingCard />
@@ -45,12 +45,12 @@ export default function Today() {
           <div className="flex flex-wrap gap-6">
             <div>
               <p className="text-xs uppercase tracking-wider text-mist">{s.taraLabel}</p>
-              <p className="mt-1 font-serif text-2xl">{r.daily.tara}</p>
+              <p className="mt-1 font-display text-2xl">{r.daily.tara}</p>
               <Pill tone={taraTone}>{label(r.daily.tara_quality)}</Pill>
             </div>
             <div>
               <p className="text-xs uppercase tracking-wider text-mist">{s.chandraLabel}</p>
-              <p className="mt-1 font-serif text-2xl">
+              <p className="mt-1 font-display text-2xl">
                 {lang === "en" ? `Moon in your ${ordinal(r.daily.moon_house_from_moon, lang)}` : `Ay ${ordinal(r.daily.moon_house_from_moon, lang)} evinde`}
               </p>
               <Pill tone={cbTone}>{label(r.daily.chandra_bala)}</Pill>
@@ -62,12 +62,12 @@ export default function Today() {
         <Card title={s.activePeriods}>
           {maha && (
             <p className="mb-3">
-              <span className="font-serif text-xl text-gold">{planet(maha.lord, lang)}</span> {s.mahadasha}
+              <span className="font-display text-xl text-accent">{planet(maha.lord, lang)}</span> {s.mahadasha}
               <span className="block text-sm text-mist">{s.until} {new Date(maha.end).getFullYear()}</span>
             </p>
           )}
           {r.periods.map((p) => (
-            <p key={p.period} className="mb-2"><Pill tone="gold">{periodName(p.period)}{p.phase ? ` · ${p.phase}` : ""}</Pill></p>
+            <p key={p.period} className="mb-2"><Pill tone="accent">{periodName(p.period)}{p.phase ? ` · ${p.phase}` : ""}</Pill></p>
           ))}
           {r.double_transit_houses.length > 0 && (
             <p className="mt-3 text-sm text-mist">
@@ -83,7 +83,7 @@ export default function Today() {
             const x = r.transits[k];
             return (
               <div key={k} className="flex items-center gap-3 border-b border-line/40 pb-3">
-                <span className="w-7 text-center text-xl text-gold">{PLANETS[k].glyph}</span>
+                <span className="w-7 text-center text-xl text-accent">{PLANETS[k].glyph}</span>
                 <div className="flex-1">
                   <p>
                     {planet(k, lang)} <span className="text-mist">· {sign(x.sign, lang)}{x.retrograde ? ` · ${s.retro}` : ""}</span>
@@ -104,19 +104,19 @@ export default function Today() {
         <ul className="space-y-3">
           {soon.map((e) => (
             <li key={e.kind + e.time_utc} className="flex gap-4">
-              <span className="w-20 shrink-0 text-sm text-gold">
+              <span className="w-20 shrink-0 text-sm text-accent">
                 {new Date(e.time_utc).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "short" })}
               </span>
               <div>
                 <p>{eventTitle(e, lang)}</p>
                 <p className="text-xs text-mist">{eventWhere(e, lang)}</p>
-                <div className="mt-1 flex flex-wrap gap-1">{eventFlags(e, lang).map((f) => <Pill key={f} tone="gold">{f}</Pill>)}</div>
+                <div className="mt-1 flex flex-wrap gap-1">{eventFlags(e, lang).map((f) => <Pill key={f} tone="accent">{f}</Pill>)}</div>
                 <ExplainEvent event={e} />
               </div>
             </li>
           ))}
         </ul>
-        <Link href="/calendar" className="mt-4 inline-block text-sm text-gold hover:underline">{s.seeCalendar} →</Link>
+        <Link href="/calendar" className="mt-4 inline-block text-sm text-accent hover:underline">{s.seeCalendar} →</Link>
       </Card>
     </div>
   );

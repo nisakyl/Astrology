@@ -40,6 +40,25 @@ const en = {
   scoreHigh: "High", scoreMedium: "Medium", scoreLow: "Low",
   engineDown: "The calculation engine is not reachable. Start it with: uvicorn engine.api:app --app-dir src",
   editProfile: "Edit profile", notFound: "No match. Try the nearest city.",
+  openMyDay: "Open my day", howItWorks: "How it works",
+  heroKicker: "Vedic astrology, explained",
+  heroLine1: "Your sky,", heroLine2: "in plain words.",
+  heroSub: "Exact calculations from your birth chart, turned into a short reading you can actually use. Every day, in English or Turkish.",
+  steps: [
+    { n: "01", title: "Tell us when you were born", body: "Date, time and place. That is all the app needs to draw your chart." },
+    { n: "02", title: "We calculate, precisely", body: "Swiss Ephemeris, sidereal Lahiri, Whole Sign houses. The same maths professional astrologers use." },
+    { n: "03", title: "Claude explains it", body: "A warm, plain-language reading built only from those numbers and from classical rules. No guessing." },
+  ],
+  featTitle: "Everything that matters, nothing that does not",
+  feats: [
+    { title: "A reading every morning", body: "What today is good for, what to go easy on, and why. Short enough to read with your coffee." },
+    { title: "The dates worth knowing", body: "Retrograde stations, eclipses, new and full moons and big transits, scored for your chart, with reminders before they arrive." },
+    { title: "Your chart, demystified", body: "Your Lagna, Moon, nakshatra and dasha periods, each with a sentence on what it means for you." },
+  ],
+  sourcesTitle: "Built on classical sources",
+  sourcesBody: "Every rule in the app points to the text it comes from, so nothing is made up.",
+  ctaTitle: "Start with your birth details.", ctaBody: "It takes a minute. Your data stays in your browser for now.",
+  sampleTag: "Example", sampleHead: "A good day for people, a slow day for paperwork.", sampleBody: "The Moon moves through your house of gains, so time with friends feels easy. Keep big signatures for later this week.",
 };
 
 const tr: typeof en = {
@@ -82,6 +101,25 @@ const tr: typeof en = {
   scoreHigh: "Yüksek", scoreMedium: "Orta", scoreLow: "Düşük",
   engineDown: "Hesaplama motoruna ulaşılamıyor.",
   editProfile: "Profili düzenle", notFound: "Sonuç yok. En yakın şehri dene.",
+  openMyDay: "Günümü aç", howItWorks: "Nasıl çalışır",
+  heroKicker: "Vedik astroloji, anlaşılır dilde",
+  heroLine1: "Gökyüzün,", heroLine2: "sade bir dille.",
+  heroSub: "Doğum haritandan kesin hesaplamalar, gerçekten işine yarayan kısa bir yoruma dönüşüyor. Her gün, Türkçe ya da İngilizce.",
+  steps: [
+    { n: "01", title: "Ne zaman doğduğunu söyle", body: "Tarih, saat ve yer. Haritanı çizmek için gereken tek şey bu." },
+    { n: "02", title: "Kesin olarak hesaplıyoruz", body: "Swiss Ephemeris, sidereal Lahiri, Tam Burç evleri. Profesyonel astrologların kullandığı hesaplamalar." },
+    { n: "03", title: "Claude açıklıyor", body: "Sadece bu sayılardan ve klasik kurallardan yazılmış, sıcak ve sade bir yorum. Tahmin yok." },
+  ],
+  featTitle: "Önemli olan her şey, gereksiz hiçbir şey",
+  feats: [
+    { title: "Her sabah bir yorum", body: "Bugün neye iyi geliyor, nelere dikkat etmelisin ve neden. Kahveni içerken okuyacak kadar kısa." },
+    { title: "Bilmen gereken tarihler", body: "Retro dönüşleri, tutulmalar, yeni ay ve dolunaylar ve büyük transitler, haritana göre puanlanmış ve önceden hatırlatılır." },
+    { title: "Haritan, anlaşılır hâlde", body: "Lagna'n, Ay'ın, nakshatra'n ve daşa dönemlerin; her biri senin için ne anlama geldiğini anlatan bir cümleyle." },
+  ],
+  sourcesTitle: "Klasik kaynaklara dayanıyor",
+  sourcesBody: "Uygulamadaki her kural geldiği metni gösterir, hiçbir şey uydurulmaz.",
+  ctaTitle: "Doğum bilgilerinle başla.", ctaBody: "Bir dakika sürer. Verilerin şimdilik sadece tarayıcında kalır.",
+  sampleTag: "Örnek", sampleHead: "İnsanlar için iyi, evrak işleri için yavaş bir gün.", sampleBody: "Ay kazanç evinden geçiyor, arkadaşlarla vakit geçirmek kolay geliyor. Büyük imzaları hafta sonrasına bırak.",
 };
 
 export const STRINGS = { en, tr };
