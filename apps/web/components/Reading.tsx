@@ -38,9 +38,47 @@ const birthOf = (p: Profile) => ({
   local_time: `${p.birthDate}T${p.birthTime}`, tz: p.place.timezone, latitude: p.place.latitude, longitude: p.place.longitude,
 });
 
-function Problem({ error }: { error: string }) {
+function Problem({ error, kind, event }: { error: string; kind: "daily" | "event"; event?: AstroEvent }) {
   const s = t(useProfile().lang);
-  return <p className="rounded-xl border border-dashed border-line p-3 text-sm text-mist">{error === "no_api_key" ? s.readingNoKey : s.readingError}</p>;
+  if (error === "no_api_key") return <AskClaude kind={kind} event={event} />;
+  return <p className="rounded-xl border border-dashed border-line p-3 text-sm text-mist">{s.readingError}</p>;
+}
+
+// Free path without an API key: copy a ready prompt (facts + rules + task) and open claude.ai to paste it.
+function AskClaude({ kind, event }: { kind: "daily" | "event"; event?: AstroEvent }) {
+  const { profile, lang } = useProfile();
+  const s = t(lang);
+  const [prompt, setPrompt] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!profile) return;
+    let live = true;
+    fetch("/api/reading", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ birth: birthOf(profile), name: profile.name, focus: profile.focus, lang, kind, event, mode: "prompt" }),
+    })
+      .then((r) => r.json())
+      .then((j) => live && setPrompt(j.prompt ?? null))
+      .catch(() => {});
+    return () => { live = false; };
+  }, [profile, lang, kind, event]);
+
+  const go = () => {
+    if (!prompt) return;
+    navigator.clipboard.writeText(prompt).then(() => setCopied(true), () => setCopied(false));
+    window.open("https://claude.ai/new", "_blank", "noopener");
+  };
+  return (
+    <div className="rounded-2xl border border-line bg-panel p-5">
+      <p className="font-display text-lg font-semibold">{kind === "daily" ? s.askTitle : s.askEventTitle}</p>
+      <p className="mt-1 text-sm leading-relaxed text-mist">{s.askBody}</p>
+      <button onClick={go} disabled={!prompt} className="btn-primary mt-4 rounded-full px-5 py-2.5 text-sm font-medium disabled:opacity-40">
+        {prompt ? s.askButton : s.readingLoading}
+      </button>
+      {copied && <p className="mt-3 text-sm text-good">{s.askCopied}</p>}
+    </div>
+  );
 }
 
 function Lists({ good, care }: { good: string[]; care: string[] }) {
@@ -68,10 +106,11 @@ export function DailyReadingCard() {
   const { lang } = useProfile();
   const s = t(lang);
   const { reading: r, error } = useReading<DailyReading>("daily");
+  if (error === "no_api_key") return <AskClaude kind="daily" />;
   const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "short" });
   return (
     <Card title={s.readingTitle}>
-      {error ? <Problem error={error} /> : !r ? <Loading text={s.readingLoading} /> : (
+      {error ? <Problem error={error} kind="daily" /> : !r ? <Loading text={s.readingLoading} /> : (
         <div className="space-y-5">
           <Sample show={r.demo} />
           <div>
@@ -117,7 +156,7 @@ export function DailyReadingCard() {
 function EventBody({ event }: { event: AstroEvent }) {
   const s = t(useProfile().lang);
   const { reading: r, error } = useReading<EventReading>("event", event);
-  if (error) return <Problem error={error} />;
+  if (error) return <Problem error={error} kind="event" event={event} />;
   if (!r) return <p className="animate-pulse text-sm text-mist">{s.readingLoading}</p>;
   return (
     <div className="space-y-3 rounded-xl border border-line bg-panel p-4 text-sm">

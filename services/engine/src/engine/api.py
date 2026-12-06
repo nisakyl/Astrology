@@ -2,12 +2,13 @@
 from dataclasses import asdict
 from datetime import datetime, timezone
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 from pydantic import BaseModel
 
 from . import chart as chart_mod, events, facts, gochara
 
 app = FastAPI(title="Jyotish engine", version="0.1.0")
+routes = APIRouter()
 
 
 class Birth(BaseModel):
@@ -21,23 +22,28 @@ def _chart(b: Birth):
     return chart_mod.build(b.local_time.replace(tzinfo=None), b.tz, b.latitude, b.longitude)
 
 
-@app.post("/chart")
+@routes.post("/chart")
 def chart(b: Birth):
     return asdict(_chart(b))
 
 
-@app.post("/transits")
+@routes.post("/transits")
 def transits(b: Birth, when: datetime | None = None):
     return asdict(gochara.transits(_chart(b), when or datetime.now(timezone.utc)))
 
 
-@app.post("/calendar")
+@routes.post("/calendar")
 def calendar(b: Birth, days: int = 365):
     return [asdict(e) for e in events.calendar(_chart(b), datetime.now(timezone.utc), days)]
 
 
-@app.post("/facts")
+@routes.post("/facts")
 def reading_facts(b: Birth, when: datetime | None = None):
     """Everything the reading prompt may use, plus the interpretation guidelines and glossary."""
     now = when or datetime.now(timezone.utc)
     return {"facts": facts.build(_chart(b), now), "guidelines": facts.guidelines(), "glossary": facts.glossary()}
+
+
+# Locally the web app calls /chart etc.; on Vercel the engine is served under /api/engine/*.
+app.include_router(routes)
+app.include_router(routes, prefix="/api/engine")

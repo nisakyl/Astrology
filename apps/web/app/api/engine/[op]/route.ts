@@ -1,5 +1,5 @@
 // Proxies chart, transits and calendar requests to the Python engine (services/engine).
-const ENGINE_URL = process.env.ENGINE_URL ?? "http://127.0.0.1:8000";
+import { ENGINE_URL } from "@/lib/engine-url";
 const OPS = new Set(["chart", "transits", "calendar"]);
 
 export async function POST(request: Request, ctx: RouteContext<"/api/engine/[op]">) {

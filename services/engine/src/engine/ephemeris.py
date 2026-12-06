@@ -51,10 +51,10 @@ def planet(jd: float, name: str) -> tuple[float, float]:
     """(sidereal longitude, speed in deg/day) for a planet, Rahu or Ketu."""
     _setup()
     if name in ("rahu", "ketu"):
-        xx, _ = swe.calc_ut(jd, node_id(), FLAGS)
+        xx = swe.calc_ut(jd, node_id(), FLAGS)[0]   # [0]: works with pyswisseph and pysweph
         lon = xx[0] if name == "rahu" else (xx[0] + 180) % 360
         return lon, xx[3]
-    xx, _ = swe.calc_ut(jd, PLANET_IDS[name], FLAGS)
+    xx = swe.calc_ut(jd, PLANET_IDS[name], FLAGS)[0]
     return xx[0], xx[3]
 
 
@@ -65,7 +65,7 @@ def all_planets(jd: float) -> dict[str, tuple[float, float]]:
 def lagna(jd: float, lat: float, lon: float) -> float:
     """Sidereal ascendant longitude."""
     _setup()
-    _, ascmc = swe.houses_ex(jd, lat, lon, b"W", swe.FLG_SIDEREAL)
+    ascmc = swe.houses_ex(jd, lat, lon, b"W", swe.FLG_SIDEREAL)[1]
     return ascmc[0]
 
 
