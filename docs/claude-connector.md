@@ -5,7 +5,7 @@ The connector stores nothing: Claude passes the birth details on each call.
 
 - URL: `https://<your Vercel domain>/api/engine/mcp` (local: `http://localhost:8000/mcp`)
 - Sign-in: none (it is a read-only calculator).
-- Tools: `reading_rules` (guidelines + EN/TR glossary), `daily_reading_facts`, `upcoming_events`, `birth_chart`.
+- Tools: `reading_rules` (guidelines + EN/TR glossary), `daily_reading_facts`, `upcoming_events`, `birth_chart`, `western_chart` (Western tropical chart for comparison).
 
 ## Add it in claude.ai
 
