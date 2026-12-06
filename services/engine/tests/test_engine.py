@@ -69,3 +69,12 @@ def test_matches_drik_panchang_within_two_hours():
     assert near("slow_planet_ingress", "saturn", datetime(2027, 10, 20, 0, 35, tzinfo=timezone.utc))
     assert near("retrograde_station", "jupiter", datetime(2026, 12, 13, 0, 55, tzinfo=timezone.utc))
     assert near("direct_station", "jupiter", datetime(2027, 4, 13, 2, 10, tzinfo=timezone.utc))
+
+
+def test_ayanamsa_is_applied_in_worker_threads():
+    """Swiss Ephemeris settings are per thread; web servers compute in worker threads."""
+    from concurrent.futures import ThreadPoolExecutor
+    jd = eph.julian_day(datetime(2000, 1, 1, 12, tzinfo=timezone.utc))
+    with ThreadPoolExecutor(1) as pool:
+        value = pool.submit(eph.ayanamsa, jd).result()
+    assert abs(value - 23.857) < 0.01

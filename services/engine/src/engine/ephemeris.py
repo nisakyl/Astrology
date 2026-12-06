@@ -18,15 +18,15 @@ PLANET_IDS = {
 _AYANAMSA = {"lahiri": swe.SIDM_LAHIRI, "raman": swe.SIDM_RAMAN, "krishnamurti": swe.SIDM_KRISHNAMURTI}
 
 
-def _setup() -> int:
+FLAGS = swe.FLG_SIDEREAL | swe.FLG_SPEED
+
+
+def _setup() -> None:
+    """Apply ephemeris path and ayanamsa. Swiss Ephemeris keeps these settings per thread
+    (web servers call from worker threads), so every public function calls this first."""
     if os.environ.get("SE_EPHE_PATH"):
         swe.set_ephe_path(os.environ["SE_EPHE_PATH"])
-    cfg = rulebook.load("config")
-    swe.set_sid_mode(_AYANAMSA[cfg["ayanamsa"]["value"]])
-    return swe.FLG_SIDEREAL | swe.FLG_SPEED
-
-
-FLAGS = _setup()
+    swe.set_sid_mode(_AYANAMSA[rulebook.load("config")["ayanamsa"]["value"]])
 
 
 def node_id() -> int:
@@ -49,6 +49,7 @@ def from_julian_day(jd: float) -> datetime:
 
 def planet(jd: float, name: str) -> tuple[float, float]:
     """(sidereal longitude, speed in deg/day) for a planet, Rahu or Ketu."""
+    _setup()
     if name in ("rahu", "ketu"):
         xx, _ = swe.calc_ut(jd, node_id(), FLAGS)
         lon = xx[0] if name == "rahu" else (xx[0] + 180) % 360
@@ -63,11 +64,13 @@ def all_planets(jd: float) -> dict[str, tuple[float, float]]:
 
 def lagna(jd: float, lat: float, lon: float) -> float:
     """Sidereal ascendant longitude."""
+    _setup()
     _, ascmc = swe.houses_ex(jd, lat, lon, b"W", swe.FLG_SIDEREAL)
     return ascmc[0]
 
 
 def ayanamsa(jd: float) -> float:
+    _setup()
     return swe.get_ayanamsa_ut(jd)
 
 
