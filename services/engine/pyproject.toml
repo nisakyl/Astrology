@@ -7,6 +7,7 @@ dependencies = [
   "pyyaml>=6",
   "pyswisseph>=2.10",   # AGPL; see docs/architecture.md on licensing
   "fastapi>=0.110",
+  "tzdata",
 ]
 
 [project.optional-dependencies]
