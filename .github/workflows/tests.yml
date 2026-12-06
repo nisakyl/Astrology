@@ -12,7 +12,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --upgrade pip setuptools wheel
-      - run: pip install pyyaml pytest pysweph tzdata fastapi
+      - run: pip install pyyaml pytest pysweph tzdata fastapi "mcp>=2.3,<3" httpx
       - name: Rulebook checks
         run: python -m pytest -q tests/
       - name: Engine tests

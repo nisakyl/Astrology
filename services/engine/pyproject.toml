@@ -9,6 +9,7 @@ dependencies = [
   "fastapi>=0.110",
   "uvicorn>=0.30",
   "tzdata",
+  "mcp>=2.3,<3",
 ]
 
 [project.optional-dependencies]
