@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jyotish Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#000;--ink:#0c0c0e;--panel:#161618;--line:#262629;--accent:#b9a6ff;--soft:#ddd3ff;--violet:#6c4bff;--mist:#8e8e96;--good:#8fdcb0;--warn:#ffad85;--text:#f4f4f5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55}
+body{min-height:100vh;background:radial-gradient(1200px 600px at 50% -200px,rgba(108,75,255,.22),transparent 60%),#000}
+h1,h2,h3,.display{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:24px 20px 80px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.brand{font-family:"Inter Tight";font-weight:600;font-size:18px;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+nav{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(22,22,24,.7)}
+nav button,.pillbtn{font:inherit;font-size:14px;color:var(--mist);background:none;border:0;padding:7px 16px;border-radius:999px;cursor:pointer}
+nav button.on{color:#fff;background:linear-gradient(135deg,#8a6bff,var(--violet))}
+.lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:inherit;font-size:12px;background:none;border:0;color:var(--mist);padding:4px 10px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--panel);color:#fff}
+.btn{font:inherit;font-weight:500;color:#fff;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;background:linear-gradient(135deg,#8a6bff,var(--violet));box-shadow:0 8px 30px rgba(108,75,255,.35)}
+.btn:disabled{opacity:.5;cursor:default}
+.ghost{font:inherit;color:var(--soft);background:none;border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer}
+.card{background:var(--ink);border:1px solid var(--line);border-radius:28px;padding:24px;margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--mist);margin-bottom:8px}
+.hero{margin-bottom:22px}
+.hero h1{font-size:clamp(34px,6vw,56px);font-weight:600;line-height:1.05}
+.hero p{color:var(--mist);max-width:620px}
+.ghostword{font-family:"Inter Tight";font-weight:700;font-size:clamp(60px,14vw,150px);color:transparent;-webkit-text-stroke:1px #26262b;line-height:.9;margin:-6px 0 -30px;user-select:none}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--mist);margin:2px 4px 2px 0}
+.pill.good{color:var(--good);border-color:rgba(143,220,176,.35)}
+.pill.warn{color:var(--warn);border-color:rgba(255,173,133,.35)}
+.pill.accent{color:var(--soft);border-color:rgba(185,166,255,.4)}
+.muted{color:var(--mist)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row b{font-weight:500}
+label{display:block;font-size:13px;color:var(--mist);margin:14px 0 6px}
+input,select{font:inherit;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reading h2{font-size:28px;margin-bottom:10px}
+.reading h3{font-size:17px;margin:18px 0 4px;color:var(--soft)}
+.reading p{margin:0 0 8px}
+.reading ul{margin:6px 0 0;padding-left:18px}
+.month{font-family:"Inter Tight";font-size:20px;margin:26px 0 10px}
+.ev{display:flex;gap:16px;align-items:flex-start}
+.ev .date{min-width:58px;text-align:center;border:1px solid var(--line);border-radius:16px;padding:6px 0}
+.ev .date b{display:block;font-family:"Inter Tight";font-size:22px;line-height:1.1}
+.ev .date span{font-size:11px;color:var(--mist);text-transform:uppercase}
+.explain{margin-top:8px;padding:12px 14px;border-radius:16px;background:var(--panel);font-size:14px}
+.linkbtn{font:inherit;font-size:13px;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:9px 6px;border-top:1px solid var(--line)}
+th{color:var(--mist);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.note{border:1px solid rgba(255,173,133,.35);color:var(--warn);border-radius:18px;padding:14px 16px;margin-bottom:16px;font-size:14px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+.rise{animation:r .5s ease both}@keyframes r{from{opacity:0;transform:translateY(8px)}}
+.hidden{display:none}
+footer{margin-top:40px;color:var(--mist);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><i></i>Jyotish Companion</div>
+    <nav id="nav"></nav>
+    <div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
+  </header>
+  <div id="note" class="note hidden"></div>
+  <main id="main"></main>
+  <footer id="foot"></footer>
+</div>
+<script>
+(function(){
+"use strict";
+var SERVER="Jyotish Companion";
+var T={
+ en:{tabs:{today:"Today",calendar:"Calendar",chart:"Chart",profile:"Profile"},
+  heroEy:"Your day, read from your chart",heroT:"Today, in plain words.",
+  heroP:"Exact Vedic calculations from Swiss Ephemeris, interpreted by Claude with classical sources.",
+  getReading:"Write my reading",writing:"Claude is writing your reading…",again:"Write again",
+  dayQ:"Day quality",tara:"Tara (star of the day)",chandra:"Moon strength",chandrashtama:"Chandrashtama (Moon in 8th)",
+  dasha:"Running period",maha:"Mahadasha",antar:"Antardasha",until:"until",
+  periods:"Long periods",none:"None right now",sky:"Sky now",fromMoon:"from Moon",
+  coming:"Coming up",meaning:"What does this mean for me?",
+  good:"Good for",care:"Take care",keyDates:"Key dates",terms:"Terms",
+  fav:"supportive",unfav:"challenging",yes:"yes",no:"no",
+  loading:"Loading…",needProfile:"Add your birth details first.",goProfile:"Go to profile",
+  profT:"Your birth details",profP:"Saved privately to your Claude account. Only you can see them.",
+  name:"Name",date:"Birth date",time:"Birth time (local clock)",place:"Birth place",custom:"Other (enter manually)",
+  lat:"Latitude",lon:"Longitude",tz:"Time zone (IANA, e.g. Europe/Istanbul)",save:"Save",saved:"Saved",
+  calT:"The next 12 months",calP:"Retrograde stations, eclipses, new and full moons, sign changes, scored for your chart.",
+  chartT:"Birth chart",lagna:"Lagna (ascendant)",moonSign:"Moon sign",nak:"Birth nakshatra",
+  planet:"Planet",sign:"Sign",house:"House",retro:"Retro",dignity:"Dignity",periodsT:"Mahadasha timeline",
+  noConn:"The Jyotish Companion connector isn't connected for you. Add it in claude.ai under Settings → Connectors, then reload.",
+  noMcp:"This view can't reach your connectors. Open the artifact on claude.ai while signed in.",
+  noSample:"Claude readings aren't available in this view.",
+  err:"Something went wrong: ",foot:"Sidereal Lahiri · Whole Sign · Swiss Ephemeris. Guidance, not fate.",
+  importance:{high:"high",medium:"medium",low:"low"}},
+ tr:{tabs:{today:"Bugün",calendar:"Takvim",chart:"Harita",profile:"Profil"},
+  heroEy:"Haritandan okunan günün",heroT:"Bugün, sade bir dille.",
+  heroP:"Swiss Ephemeris ile kesin Vedik hesaplar, klasik kaynaklara dayanarak Claude tarafından yorumlanır.",
+  getReading:"Yorumumu yaz",writing:"Claude yorumunu yazıyor…",again:"Yeniden yaz",
+  dayQ:"Günün niteliği",tara:"Tara (günün yıldızı)",chandra:"Ay gücü",chandrashtama:"Chandrashtama (Ay 8. evde)",
+  dasha:"Çalışan dönem",maha:"Mahadasha",antar:"Antardasha",until:"bitiş",
+  periods:"Uzun dönemler",none:"Şu an yok",sky:"Gökyüzü şimdi",fromMoon:"Ay'dan",
+  coming:"Yaklaşanlar",meaning:"Bu benim için ne demek?",
+  good:"Şunlar için iyi",care:"Dikkat",keyDates:"Önemli tarihler",terms:"Terimler",
+  fav:"destekleyici",unfav:"zorlayıcı",yes:"evet",no:"hayır",
+  loading:"Yükleniyor…",needProfile:"Önce doğum bilgilerini ekle.",goProfile:"Profile git",
+  profT:"Doğum bilgilerin",profP:"Claude hesabına özel olarak kaydedilir. Yalnızca sen görebilirsin.",
+  name:"İsim",date:"Doğum tarihi",time:"Doğum saati (yerel saat)",place:"Doğum yeri",custom:"Diğer (elle gir)",
+  lat:"Enlem",lon:"Boylam",tz:"Saat dilimi (IANA, örn. Europe/Istanbul)",save:"Kaydet",saved:"Kaydedildi",
+  calT:"Önümüzdeki 12 ay",calP:"Retro duruşları, tutulmalar, yeni ay ve dolunaylar, burç değişimleri; senin haritana göre puanlandı.",
+  chartT:"Doğum haritası",lagna:"Lagna (yükselen)",moonSign:"Ay burcu",nak:"Doğum nakshatrası",
+  planet:"Gezegen",sign:"Burç",house:"Ev",retro:"Retro",dignity:"Güç",periodsT:"Mahadasha zaman çizelgesi",
+  noConn:"Jyotish Companion bağlayıcısı sende bağlı değil. claude.ai'de Ayarlar → Bağlayıcılar'dan ekle, sonra sayfayı yenile.",
+  noMcp:"Bu görünüm bağlayıcılarına ulaşamıyor. Artifact'i claude.ai'de oturum açıkken aç.",
+  noSample:"Claude yorumları bu görünümde kullanılamıyor.",
+  err:"Bir sorun oldu: ",foot:"Sidereal Lahiri · Tam Burç evleri · Swiss Ephemeris. Yol gösterir, kader değildir.",
+  importance:{high:"yüksek",medium:"orta",low:"düşük"}}
+};
+var SIGNS=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+var SIGN_TR={Aries:"Koç",Taurus:"Boğa",Gemini:"İkizler",Cancer:"Yengeç",Leo:"Aslan",Virgo:"Başak",Libra:"Terazi",Scorpio:"Akrep",Sagittarius:"Yay",Capricorn:"Oğlak",Aquarius:"Kova",Pisces:"Balık"};
+var PL={sun:["Sun","Güneş","Su"],moon:["Moon","Ay","Mo"],mars:["Mars","Mars","Ma"],mercury:["Mercury","Merkür","Me"],jupiter:["Jupiter","Jüpiter","Ju"],venus:["Venus","Venüs","Ve"],saturn:["Saturn","Satürn","Sa"],rahu:["Rahu","Rahu","Ra"],ketu:["Ketu","Ketu","Ke"]};
+var KIND={retrograde_station:["turns retrograde","retroya dönüyor"],direct_station:["turns direct","düze dönüyor"],slow_planet_ingress:["changes sign","burç değiştiriyor"],fast_planet_ingress:["changes sign","burç değiştiriyor"],amavasya:["New Moon (Amavasya)","Yeni Ay (Amavasya)"],purnima:["Full Moon (Purnima)","Dolunay (Purnima)"],solar_eclipse:["Solar eclipse","Güneş tutulması"],lunar_eclipse:["Lunar eclipse","Ay tutulması"]};
+var FLAG={on_birth_nakshatra:["on your birth nakshatra","doğum nakshatranda"],nineteenth_nakshatra:["19th nakshatra from Moon","Ay'dan 19. nakshatra"],in_moon_or_lagna_sign:["in your Moon or Lagna sign","Ay ya da Lagna burcunda"],dasha_lord:["your dasha lord","dasha yöneticin"],saturn_station_on_natal_moon:["Saturn stops on your Moon","Satürn Ay'ının üzerinde duruyor"]};
+var DIG={exalted:["exalted","yüce"],own:["own sign","kendi burcu"],debilitated:["debilitated","düşük"]};
+var PERIOD={sade_sati:["Sade Sati","Sade Sati"],kantaka_shani:["Kantaka Shani (Saturn in a hard angle)","Kantaka Shani (Satürn zor açıda)"],ashtama_shani:["Ashtama Shani (Saturn 8th from Moon)","Ashtama Shani (Satürn Ay'dan 8.)"]};
+var CITIES=[["Nilüfer, Bursa",40.21,28.98,"Europe/Istanbul"],["İstanbul",41.01,28.98,"Europe/Istanbul"],["Ankara",39.93,32.86,"Europe/Istanbul"],["İzmir",38.42,27.14,"Europe/Istanbul"],["Antalya",36.90,30.70,"Europe/Istanbul"],["Berlin",52.52,13.40,"Europe/Berlin"],["München",48.14,11.58,"Europe/Berlin"],["London",51.51,-0.13,"Europe/London"],["New York",40.71,-74.01,"America/New_York"]];
+
+var S={lang:"tr",tab:"today",profile:null,uid:null,db:null,mcp:null,sample:null,cache:{},ready:false};
+try{var l=localStorage.getItem("jc_lang");if(l==="en"||l==="tr")S.lang=l;}catch(e){}
+function t(){return T[S.lang];}
+function L(){return S.lang==="tr"?1:0;}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=String(text);return e;}
+function add(p){for(var i=1;i<arguments.length;i++){if(arguments[i])p.appendChild(arguments[i]);}return p;}
+function signName(s){if(!s)return"";var w=String(s).split(" ")[0];var rest=String(s).slice(w.length).replace(/ deg$/,"°");return (S.lang==="tr"?(SIGN_TR[w]||w):w)+rest;}
+function pname(p){return PL[p]?PL[p][L()]:(p||"");}
+function fmtDate(iso,opts){try{return new Date(iso).toLocaleDateString(S.lang==="tr"?"tr-TR":"en-GB",opts||{day:"numeric",month:"long",year:"numeric"});}catch(e){return iso;}}
+function pill(text,tone){return el("span","pill"+(tone?" "+tone:""),text);}
+function note(msg){var n=document.getElementById("note");if(!msg){n.classList.add("hidden");return;}n.textContent=msg;n.classList.remove("hidden");}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+
+function unwrap(p){
+  if(p==null)return p;
+  if(typeof p==="string"){try{p=JSON.parse(p);}catch(e){return p;}}
+  if(p.structuredContent)p=p.structuredContent;
+  else if(Array.isArray(p.content)&&p.content[0]&&typeof p.content[0].text==="string"){try{p=JSON.parse(p.content[0].text);}catch(e){p=p.content[0].text;}}
+  if(p&&typeof p==="object"&&!Array.isArray(p)&&Array.isArray(p.result)&&Object.keys(p).length===1)p=p.result;
+  return p;
+}
+function birthArgs(){var p=S.profile;return{birth_date:p.date,birth_time:p.time,timezone:p.tz,latitude:Number(p.lat),longitude:Number(p.lon)};}
+function errMsg(e){
+  var c=e&&e.code;
+  if(c==="server_not_connected"||c==="tool_not_found"||c==="not_granted")return t().noConn;
+  return t().err+((e&&(e.message||e.code))||String(e));
+}
+function tool(name,extra){
+  if(!S.mcp)return Promise.reject({code:"no_mcp",message:t().noMcp});
+  var args=birthArgs();if(extra)for(var k in extra)args[k]=extra[k];
+  var key=name+JSON.stringify(args);
+  if(!S.cache[key])S.cache[key]=S.mcp.callTool(SERVER,name,args).then(function(r){return unwrap(r&&("payload" in r)?r.payload:r);}).catch(function(e){delete S.cache[key];throw e;});
+  return S.cache[key];
+}
+var rulesP=null;
+function rules(){
+  if(!rulesP)rulesP=S.mcp.callTool(SERVER,"reading_rules",{}).then(function(r){var v=unwrap(r&&("payload" in r)?r.payload:r);return typeof v==="string"?v:JSON.stringify(v);}).catch(function(e){rulesP=null;throw e;});
+  return rulesP;
+}
+
+/* ---------- storage ---------- */
+function profDoc(){return S.db&&S.uid?S.db.doc("data/users/"+S.uid+"/profile"):null;}
+function readDoc(path){if(!S.db||!S.uid)return Promise.resolve(null);return S.db.doc("data/users/"+S.uid+"/"+path).get().then(function(s){return s&&s.exists?s.data():null;}).catch(function(){return null;});}
+function writeDoc(path,data){if(!S.db||!S.uid)return Promise.resolve();return S.db.doc("data/users/"+S.uid+"/"+path).set(data).catch(function(){});}
+function saveProfile(p){S.profile=p;try{localStorage.setItem("jc_profile",JSON.stringify(p));}catch(e){}return writeDoc("profile",p);}
+function loadLocal(){try{var p=JSON.parse(localStorage.getItem("jc_profile")||"null");if(p&&p.date)S.profile=p;}catch(e){}}
+
+/* ---------- layout ---------- */
+function renderNav(){
+  var nav=document.getElementById("nav");nav.textContent="";
+  ["today","calendar","chart","profile"].forEach(function(k){var b=el("button",S.tab===k?"on":"",t().tabs[k]);b.onclick=function(){S.tab=k;render();};nav.appendChild(b);});
+  document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===S.lang);});
+  document.documentElement.lang=S.lang;
+  document.getElementById("foot").textContent=t().foot;
+}
+function render(){
+  renderNav();note(null);
+  var m=document.getElementById("main");m.textContent="";
+  if(!S.ready){add(m,add(el("div","card muted"),el("span","spin"),document.createTextNode(t().loading)));return;}
+  if(S.tab==="profile")return viewProfile(m);
+  if(!S.profile){var c=el("div","card rise");add(c,el("h2",null,t().needProfile));var b=el("button","btn",t().goProfile);b.style.marginTop="16px";b.onclick=function(){S.tab="profile";render();};c.appendChild(b);m.appendChild(c);return;}
+  if(!S.mcp){note(t().noMcp);return;}
+  if(S.tab==="today")return viewToday(m);
+  if(S.tab==="calendar")return viewCalendar(m);
+  if(S.tab==="chart")return viewChart(m);
+}
+function loadingCard(){return add(el("div","card muted"),el("span","spin"),document.createTextNode(t().loading));}
+function guard(m,promise,fn){
+  var ld=loadingCard();m.appendChild(ld);var tab=S.tab,lang=S.lang;
+  promise.then(function(d){if(S.tab!==tab||S.lang!==lang)return;ld.remove();fn(d);}).catch(function(e){if(S.tab!==tab)return;ld.remove();note(errMsg(e));});
+}
+
+/* ---------- Today ---------- */
+function viewToday(m){
+  var hero=el("section","hero rise");
+  add(hero,el("div","ghostword","JYOTISH"),el("div","eyebrow",t().heroEy+" · "+fmtDate(new Date().toISOString())),el("h1",null,S.profile.name?S.profile.name+", "+t().heroT.charAt(0).toLocaleLowerCase(S.lang)+t().heroT.slice(1):t().heroT),el("p",null,t().heroP));
+  m.appendChild(hero);
+  var readCard=el("div","card reading rise hidden");m.appendChild(readCard);
+  var rest=el("div");m.appendChild(rest);
+  guard(rest,tool("daily_reading_facts",{on_date:today()}),function(f){
+    readCard.classList.remove("hidden");readingBlock(readCard,f);
+    var g=el("div","grid");rest.appendChild(g);
+    var dq=f.transits&&f.transits.day_quality||{};
+    var c1=add(el("div","card rise"),el("div","eyebrow",t().dayQ));
+    add(c1,
+      add(el("div","row"),el("span",null,t().tara),add(el("span"),el("b",null,dq.tara||"–"),document.createTextNode(" "),pill(dq.tara_quality==="favourable"?t().fav:t().unfav,dq.tara_quality==="favourable"?"good":"warn"))),
+      add(el("div","row"),el("span",null,t().chandra),pill(dq.chandra_bala==="favourable"?t().fav:t().unfav,dq.chandra_bala==="favourable"?"good":"warn")),
+      add(el("div","row"),el("span",null,t().chandrashtama),pill(dq.chandrashtama?t().yes:t().no,dq.chandrashtama?"warn":"good")));
+    var d=f.dasha||{};
+    var c2=add(el("div","card rise"),el("div","eyebrow",t().dasha));
+    add(c2,add(el("div","row"),el("span",null,t().maha),add(el("span"),el("b",null,pname(d.mahadasha)),el("span","muted"," · "+t().until+" "+fmtDate(d.mahadasha_until)))),
+      add(el("div","row"),el("span",null,t().antar),add(el("span"),el("b",null,pname(d.antardasha)),el("span","muted"," · "+t().until+" "+fmtDate(d.antardasha_until)))));
+    var lp=(f.transits&&f.transits.long_periods)||[];
+    c2.appendChild(el("div","eyebrow",t().periods)).style.marginTop="14px";
+    if(!lp.length)c2.appendChild(el("div","muted",t().none));
+    lp.forEach(function(p){var n=PERIOD[p.period];c2.appendChild(pill(n?n[L()]:p.period,"warn"));});
+    add(g,c1,c2);
+    var sky=add(el("div","card rise"),el("div","eyebrow",t().sky));
+    ((f.transits&&f.transits.planets)||[]).forEach(function(p){
+      var r=el("div","row");
+      add(r,add(el("span"),el("b",null,pname(p.planet)),el("span","muted"," "+signName(p.sign)+(p.retrograde?" ℞":""))),
+        add(el("span"),pill(p.house_from_moon+". "+t().fromMoon,"neutral"),pill(p.favourable_from_moon?t().fav:t().unfav,p.favourable_from_moon?"good":"warn")));
+      sky.appendChild(r);
+    });
+    rest.appendChild(sky);
+    var ev=(f.upcoming_events||[]).concat(f.events_next_12_months_high||[]);
+    var seen={};ev=ev.filter(function(e){var k=e.kind+e.time_utc.slice(0,10);if(seen[k])return false;seen[k]=1;return true;});
+    if(ev.length){var cc=add(el("div","card rise"),el("div","eyebrow",t().coming));ev.forEach(function(e){cc.appendChild(eventRow(e));});rest.appendChild(cc);}
+  });
+}
+function eventTitle(e){
+  var k=KIND[e.kind]?KIND[e.kind][L()]:e.kind;
+  if(e.kind==="retrograde_station"||e.kind==="direct_station"||/ingress/.test(e.kind))return pname(e.planet)+" "+k+(/ingress/.test(e.kind)?" → "+signName(e.sign):"");
+  return k+" · "+signName(e.sign);
+}
+function eventRow(e){
+  var r=el("div","row ev");var d=new Date(e.time_utc);
+  var box=add(el("div","date"),el("b",null,d.getDate()),el("span",null,d.toLocaleDateString(S.lang==="tr"?"tr-TR":"en-GB",{month:"short"})));
+  var body=el("div");body.style.flex="1";
+  add(body,el("div",null,eventTitle(e)));
+  var meta=el("div");
+  meta.appendChild(pill(t().importance[e.importance]||e.importance,e.importance==="high"?"accent":null));
+  if(e.house_from_moon)meta.appendChild(pill(e.house_from_moon+". "+t().fromMoon));
+  (e.flags||[]).forEach(function(fl){meta.appendChild(pill(FLAG[fl]?FLAG[fl][L()]:fl.replace(/_/g," "),"warn"));});
+  body.appendChild(meta);
+  if(S.sample){
+    var b=el("button","linkbtn",t().meaning+" →");var out=el("div","explain hidden");
+    b.onclick=function(){explain(e,out,b);};
+    add(body,b,out);
+  }
+  return add(r,box,body);
+}
+
+/* ---------- Claude readings ---------- */
+var SCHEMA='{"headline":string,"summary":string,"sections":[{"title":string,"text":string}],"good_for":[string],"take_care":[string],"key_dates":[{"date":"YYYY-MM-DD","text":string}],"terms":[{"term":string,"meaning":string}]}';
+function langName(){return S.lang==="tr"?"Turkish (Türkçe)":"English";}
+function readingBlock(card,facts){
+  card.textContent="";
+  var key="readings/"+today()+"-"+S.lang;
+  if(!S.sample){add(card,el("div","eyebrow","Claude"),el("p","muted",t().noSample));return;}
+  var btn=el("button","btn",t().getReading);
+  var body=el("div");
+  btn.onclick=function(){write(true);};
+  add(card,el("div","eyebrow","Claude · "+fmtDate(new Date().toISOString())),body,btn);
+  readDoc("readings_"+today()+"_"+S.lang).then(function(saved){if(saved&&saved.headline){showReading(body,saved);btn.textContent=t().again;}});
+  function write(){
+    btn.disabled=true;body.textContent="";add(body,add(el("p","muted"),el("span","spin"),document.createTextNode(t().writing)));
+    rules().then(function(rl){
+      var prompt="You are a careful Vedic astrologer writing a short daily reading for one person.\n\nRULES AND STYLE (follow strictly):\n"+rl+
+        "\n\nFACTS (computed by Swiss Ephemeris; never invent other positions, houses or dates):\n"+JSON.stringify(facts)+
+        "\n\nPerson's name: "+(S.profile.name||"(not given)")+". Today: "+today()+".\nWrite in "+langName()+". Plain words for a non-astrologer; define each Sanskrit term briefly in terms[]. 2 to 4 sections. Keep it under 350 words. Weigh dasha and long periods above the fast Moon transits. Return ONLY JSON of this shape: "+SCHEMA;
+      return S.sample.json(prompt,{modelTier:"default"});
+    }).then(function(r){
+      if(!r||!r.headline)throw {message:"empty"};
+      showReading(body,r);btn.textContent=t().again;btn.disabled=false;
+      writeDoc("readings_"+today()+"_"+S.lang,r);
+    }).catch(function(e){btn.disabled=false;body.textContent="";
+      if(e&&e.code==="not_granted"){body.appendChild(el("p","muted",t().noSample));return;}
+      body.appendChild(el("p","muted",errMsg(e)));});
+  }
+}
+function showReading(box,r){
+  box.textContent="";
+  add(box,el("h2",null,r.headline),el("p",null,r.summary));
+  (r.sections||[]).forEach(function(s){add(box,el("h3",null,s.title),el("p",null,s.text));});
+  var g=el("div","grid");g.style.marginTop="12px";
+  [[t().good,r.good_for,"good"],[t().care,r.take_care,"warn"]].forEach(function(x){
+    if(!x[1]||!x[1].length)return;var c=add(el("div"),el("div","eyebrow",x[0]));x[1].forEach(function(i){c.appendChild(pill(i,x[2]));});g.appendChild(c);});
+  box.appendChild(g);
+  if(r.key_dates&&r.key_dates.length){box.appendChild(el("h3",null,t().keyDates));var ul=el("ul");r.key_dates.forEach(function(k){ul.appendChild(el("li",null,fmtDate(k.date)+": "+k.text));});box.appendChild(ul);}
+  if(r.terms&&r.terms.length){box.appendChild(el("h3",null,t().terms));var ul2=el("ul","muted");r.terms.forEach(function(k){var li=el("li");add(li,el("b",null,k.term),document.createTextNode(": "+k.meaning));ul2.appendChild(li);});box.appendChild(ul2);}
+  var sp=el("div");sp.style.height="16px";box.appendChild(sp);
+}
+function explain(e,out,btn){
+  out.classList.remove("hidden");btn.disabled=true;out.textContent="";add(out,el("span","spin"),document.createTextNode(t().writing));
+  Promise.all([rules(),tool("birth_chart")]).then(function(x){
+    var prompt="RULES AND STYLE:\n"+x[0]+"\n\nNATAL CHART:\n"+JSON.stringify(x[1].chart||x[1])+"\nRUNNING DASHA: "+JSON.stringify(x[1].running_dasha_now||{})+
+      "\n\nEVENT (computed, do not change its facts):\n"+JSON.stringify(e)+
+      "\n\nIn "+langName()+", explain in 3 to 5 plain sentences what this event means for this person: which life area (by house), how strongly, what to do or avoid, and define any Sanskrit term. Plain text only, no markdown.";
+    return S.sample(prompt,{modelTier:"default",onText:function(o){out.textContent=o.text;}});
+  }).then(function(r){out.textContent=r.text;btn.disabled=false;}).catch(function(err){out.textContent=errMsg(err);btn.disabled=false;});
+}
+
+/* ---------- Calendar ---------- */
+function viewCalendar(m){
+  add(m,add(el("section","hero rise"),el("div","eyebrow",t().tabs.calendar),el("h1",null,t().calT),el("p",null,t().calP)));
+  var box=el("div");m.appendChild(box);
+  guard(box,tool("upcoming_events",{days:365,min_importance:"medium",start_date:today()}),function(list){
+    if(!Array.isArray(list))list=(list&&list.events)||[];
+    var cur=null,card=null;
+    list.forEach(function(e){
+      var mo=fmtDate(e.time_utc,{month:"long",year:"numeric"});
+      if(mo!==cur){cur=mo;box.appendChild(el("div","month",mo));card=el("div","card rise");box.appendChild(card);}
+      card.appendChild(eventRow(e));
+    });
+    if(!list.length)box.appendChild(el("div","card muted",t().none));
+  });
+}
+
+/* ---------- Chart ---------- */
+var CELLS=[[12,0,0],[1,1,0],[2,2,0],[3,3,0],[4,3,1],[5,3,2],[6,3,3],[7,2,3],[8,1,3],[9,0,3],[10,0,2],[11,0,1]];
+function svgEl(tag,attrs,text){var e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=String(text);return e;}
+function chartSvg(c){
+  var size=100,svg=svgEl("svg",{viewBox:"0 0 400 400",role:"img","aria-label":"South Indian chart"});svg.style.width="100%";svg.style.maxWidth="440px";
+  var lagnaSign=SIGNS.indexOf(String(c.lagna).split(" ")[0])+1;
+  var by={};(c.placements||[]).forEach(function(p){var s=SIGNS.indexOf(p.sign)+1;(by[s]=by[s]||[]).push((PL[p.planet]?PL[p.planet][2]:p.planet)+(p.retrograde?"ᴿ":""));});
+  CELLS.forEach(function(cc){var s=cc[0],x=cc[1]*size,y=cc[2]*size,isL=s===lagnaSign;
+    svg.appendChild(svgEl("rect",{x:x,y:y,width:size,height:size,fill:isL?"#241a52":"#0c0c0e",stroke:"#2c2c31","stroke-width":1.5}));
+    svg.appendChild(svgEl("text",{x:x+6,y:y+14,"font-size":10,fill:"#8e8e96"},signName(SIGNS[s-1])));
+    if(isL)svg.appendChild(svgEl("text",{x:x+size-6,y:y+size-8,"text-anchor":"end","font-size":11,fill:"#b9a6ff"},"Lagna"));
+    (by[s]||[]).forEach(function(lb,i){svg.appendChild(svgEl("text",{x:x+10+(i%2)*44,y:y+40+Math.floor(i/2)*20,"font-size":15,fill:lb.indexOf("Mo")===0?"#ddd3ff":"#f4f4f5","font-family":"Inter Tight, sans-serif"},lb));});
+  });
+  svg.appendChild(svgEl("text",{x:200,y:190,"text-anchor":"middle","font-size":22,fill:"#b9a6ff","font-family":"Inter Tight, sans-serif"},"Rasi"));
+  svg.appendChild(svgEl("text",{x:200,y:214,"text-anchor":"middle","font-size":11,fill:"#8e8e96"},"Lahiri · Whole Sign"));
+  return svg;
+}
+function viewChart(m){
+  add(m,add(el("section","hero rise"),el("div","eyebrow",t().tabs.chart),el("h1",null,t().chartT)));
+  var box=el("div");m.appendChild(box);
+  guard(box,tool("birth_chart"),function(d){
+    var c=d.chart||{};
+    var g=el("div","grid");
+    var left=el("div","card rise");left.style.textAlign="center";left.appendChild(chartSvg(c));
+    var right=el("div","card rise");
+    add(right,
+      add(el("div","row"),el("span",null,t().lagna),el("b",null,signName(c.lagna))),
+      add(el("div","row"),el("span",null,t().moonSign),el("b",null,signName(c.moon_sign))),
+      add(el("div","row"),el("span",null,t().nak),el("b",null,c.birth_nakshatra)));
+    (c.warnings||[]).forEach(function(w){var p=el("p","muted",w);p.style.fontSize="13px";right.appendChild(p);});
+    add(g,left,right);box.appendChild(g);
+    var tc=el("div","card rise");var tb=el("table");var hr=el("tr");
+    [t().planet,t().sign,t().house,"Nakshatra",t().retro,t().dignity].forEach(function(h){hr.appendChild(el("th",null,h));});tb.appendChild(hr);
+    (c.placements||[]).forEach(function(p){var tr=el("tr");var dg=p.dignity&&DIG[p.dignity]?DIG[p.dignity][L()]:(p.dignity||"");
+      [pname(p.planet),signName(p.sign),p.house,p.nakshatra,p.retrograde?"℞":"",dg].forEach(function(v){tr.appendChild(el("td",null,v));});tb.appendChild(tr);});
+    tc.appendChild(tb);box.appendChild(tc);
+    var dc=add(el("div","card rise"),el("div","eyebrow",t().periodsT));
+    var now=today();
+    (d.mahadashas||[]).forEach(function(md){var on=md.start<=now&&now<md.end;dc.appendChild(pill(pname(md.lord)+" "+md.start.slice(0,4)+"–"+md.end.slice(0,4),on?"accent":null));});
+    box.appendChild(dc);
+  });
+}
+
+/* ---------- Profile ---------- */
+function viewProfile(m){
+  var p=S.profile||{};
+  var c=el("div","card rise");
+  add(c,el("div","eyebrow",t().tabs.profile),el("h2",null,t().profT),el("p","muted",t().profP));
+  function field(lbl,inp){add(c,el("label",null,lbl),inp);return inp;}
+  var name=field(t().name,el("input"));name.value=p.name||"";
+  var row=el("div","two");
+  var dW=el("div"),tW=el("div");
+  var date=el("input");date.type="date";date.value=p.date||"";
+  var time=el("input");time.type="time";time.value=p.time||"";
+  add(dW,el("label",null,t().date),date);add(tW,el("label",null,t().time),time);add(row,dW,tW);c.appendChild(row);
+  var sel=field(t().place,el("select"));
+  CITIES.forEach(function(ci,i){var o=el("option",null,ci[0]);o.value=String(i);sel.appendChild(o);});
+  var oc=el("option",null,t().custom);oc.value="custom";sel.appendChild(oc);
+  var man=el("div");var r2=el("div","two");var aW=el("div"),bW=el("div");
+  var lat=el("input");lat.type="number";lat.step="0.01";var lon=el("input");lon.type="number";lon.step="0.01";
+  add(aW,el("label",null,t().lat),lat);add(bW,el("label",null,t().lon),lon);add(r2,aW,bW);
+  var tz=el("input");add(man,r2,el("label",null,t().tz),tz);c.appendChild(man);
+  var idx=CITIES.findIndex(function(ci){return ci[0]===p.place;});
+  sel.value=p.date?(idx>=0?String(idx):"custom"):"0";
+  lat.value=p.lat!=null?p.lat:"";lon.value=p.lon!=null?p.lon:"";tz.value=p.tz||"";
+  function sync(){var custom=sel.value==="custom";man.classList.toggle("hidden",!custom);if(!custom){var ci=CITIES[+sel.value];lat.value=ci[1];lon.value=ci[2];tz.value=ci[3];}}
+  sel.onchange=sync;sync();
+  var b=el("button","btn",t().save);b.style.marginTop="20px";var ok=el("span","muted");ok.style.marginLeft="12px";
+  b.onclick=function(){
+    if(!date.value||!time.value||!lat.value||!lon.value||!tz.value)return;
+    var np={name:name.value.trim(),date:date.value,time:time.value,place:sel.value==="custom"?"":CITIES[+sel.value][0],lat:Number(lat.value),lon:Number(lon.value),tz:tz.value.trim()};
+    S.cache={};b.disabled=true;
+    saveProfile(np).then(function(){b.disabled=false;ok.textContent=t().saved+" ✓";setTimeout(function(){S.tab="today";render();},600);});
+  };
+  add(c,b,ok);m.appendChild(c);
+}
+
+/* ---------- boot ---------- */
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){S.lang=b.dataset.l;try{localStorage.setItem("jc_lang",S.lang);}catch(e){}render();};});
+loadLocal();render();
+function use(n){try{return window.claude&&window.claude.use?window.claude.use(n).catch(function(){return null;}):Promise.resolve(null);}catch(e){return Promise.resolve(null);}}
+function boot(){
+  Promise.all([use("mcp"),use("sample"),use("db"),use("user")]).then(function(x){
+    S.mcp=x[0];S.sample=x[1];S.db=x[2];var user=x[3];
+    var idP=user&&user.id?Promise.resolve(user.id()).catch(function(){return null;}):Promise.resolve(null);
+    return idP.then(function(id){S.uid=id;
+      var timer;return Promise.race([readDoc("profile"),new Promise(function(r){timer=setTimeout(function(){r(null);},10000);})]).then(function(p){clearTimeout(timer);if(p&&p.date)S.profile=p;else if(S.profile)writeDoc("profile",S.profile);});});
+  }).catch(function(){}).then(function(){S.ready=true;if(!S.profile)S.tab="profile";render();});
+}
+if(window.claude)boot();else{var tries=0;var iv=setInterval(function(){tries++;if(window.claude||tries>40){clearInterval(iv);boot();}},250);}
+})();
+</script>
+</body>
+</html>
