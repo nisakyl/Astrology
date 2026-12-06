@@ -1,0 +1,39 @@
+# Quality of each day for the user. Drives the "good day for / take care with" line.
+tara_bala:
+  method: >
+    Count nakshatras from the birth nakshatra (counted as 1) to the Moon's current nakshatra,
+    divide by 9 and take the remainder (0 means 9).
+  taras:
+    - {n: 1, name: Janma,        quality: mixed,       note: "fine for routine and nourishment; avoid travel, risky work, starting treatment"}
+    - {n: 2, name: Sampat,       quality: favourable}
+    - {n: 3, name: Vipat,        quality: unfavourable}
+    - {n: 4, name: Kshema,       quality: favourable}
+    - {n: 5, name: Pratyari,     quality: unfavourable}
+    - {n: 6, name: Sadhaka,      quality: favourable}
+    - {n: 7, name: Vadha,        quality: unfavourable}
+    - {n: 8, name: Mitra,        quality: favourable}
+    - {n: 9, name: Parama Mitra, quality: favourable}
+  rounds: Unfavourable taras weigh most in the first round of nine (counts 1-9), less in the second, least in the third.
+  source: [{id: jh_tarabala}, {id: muhurta_chintamani}, {id: kalaprakasika}]
+  status: secondary
+
+chandra_bala:
+  method: Count signs from the natal Moon's sign (as 1) to the transiting Moon's sign.
+  favourable: [1, 3, 6, 7, 10, 11]
+  middling: [2, 5, 9]
+  unfavourable: [4, 8, 12]
+  chandrashtama: 8th from the natal Moon; about 2.25 days each month; avoid new starts and keep a low profile.
+  source: [{id: jh_tarabala}, {id: bhat, ref: "p. 246, Moon favourable 1, 3, 6, 7, 10, 11"}]
+  status: verified
+
+combination:
+  rule: Chandra Bala weighs more in the bright fortnight (Shukla Paksha), Tara Bala in the dark fortnight (Krishna Paksha).
+  source: [{id: jh_tarabala}]
+  status: secondary
+
+daily_reading_inputs:
+  - tara_bala and chandra_bala for the day
+  - Moon's sign, nakshatra and tithi
+  - any event from events.yaml happening today or with a reminder due
+  - active long periods and running dasha and antardasha
+  - fast planet ingresses today

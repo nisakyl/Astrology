@@ -1,0 +1,103 @@
+# Events the tracker calendar stores for a rolling 12 months, and when reminders fire.
+# Times are computed by the engine (Swiss Ephemeris, sidereal Lahiri), stored in UTC,
+# shown in the user's time zone, and checked against Drik Panchang.
+
+scoring_inputs:   # every event is scored for the user with the same inputs
+  - house from natal Moon and from Lagna (Whole Sign)
+  - Gochara favourable or not (gochara.yaml) and active vedha
+  - contact with natal planets or Lagna (orbs in config.yaml) and nakshatra contacts
+  - Ashtakavarga bindus of the sign (periods.yaml)
+  - link to the running mahadasha or antardasha lord (dasha.yaml)
+  - long periods active at the time (periods.yaml)
+score_levels: [low, medium, high]
+status: app_setting
+
+events:
+  retrograde_station:
+    planets: [mercury, venus, mars, jupiter, saturn]
+    detect: planet's daily longitude speed changes from positive to negative (station retrograde)
+    store: [planet, exact_time, sign, nakshatra, degree, house_from_moon, house_from_lagna, natal_points_within_orb]
+    typical_length_days: {mercury: 24, venus: 42, mars: 80, jupiter: 120, saturn: 140}
+    interpretation:
+      - rule: A retrograde planet is strong, like an exalted one; an exalted planet that is retrograde acts weak, a debilitated one acts strong.
+        source: [{id: uttara_kalamrita}, {id: phaladeepika}, {id: wiki_vakri}]
+        status: secondary
+        alternatives: Saravali says exalted planets lose strength when retrograde, and that retrograde benefics give good, malefics difficult results. App uses Uttara Kalamrita.
+      - rule: Retrograde motion intensifies the planet's own results, good or bad, according to its role in the chart.
+        source: [{id: wiki_vakri, ref: "Agastya"}, {id: bhat, ref: "ch. II and IV, cheshta bala"}]
+        status: secondary
+      - rule: Station days matter most. A station on a natal planet or the Lagna is high; Saturn stationing on the natal Moon is the strongest case, above all during Sade Sati.
+        source: [{id: komilla_vakri}]
+        status: secondary
+      - rule: Retrograde of the Lagna lord or of the running dasha or antardasha lord is personally significant; old matters return.
+        source: [{id: komilla_vakri}]
+        status: secondary
+    reminders_days_before: [7, 1]
+    calendar: show the full period from station retrograde to station direct
+  direct_station:
+    planets: [mercury, venus, mars, jupiter, saturn]
+    detect: speed changes from negative to positive
+    store: same as retrograde_station
+    reminders_days_before: [1]
+  solar_eclipse:
+    detect: Swiss Ephemeris global solar eclipse search; store type (total, annular, partial, hybrid) and maximum time
+    store: [type, exact_time, sign, nakshatra, degree, house_from_moon, house_from_lagna, natal_points_within_orb, visible_from_user_location]
+    interpretation:
+      - rule: Flag an eclipse in the birth nakshatra.
+        source: [{id: phaladeepika, ref: "ch. 26, sloka 29"}]
+        status: verified
+      - rule: Flag an eclipse in the 19th nakshatra from the birth Moon.
+        source: [{id: brihat_samhita, ref: "ch. 5, translator's note"}]
+        status: secondary
+      - rule: Flag an eclipse in the natal Moon's sign or Lagna sign, or within orb of a natal planet; the house shows the area of life.
+        status: app_setting
+      - rule: Eclipses are a time for rest, reflection and spiritual practice, not for starting important new things.
+        source: [{id: raman_muhurtha}]
+        status: to_verify
+    reminders_days_before: [14, 1]
+    calendar: eclipse day plus the eclipse season (two weeks around it)
+  lunar_eclipse:
+    detect: Swiss Ephemeris lunar eclipse search; store type (total, partial, penumbral) and maximum time
+    store: same as solar_eclipse
+    interpretation: same as solar_eclipse
+    reminders_days_before: [14, 1]
+    calendar: same as solar_eclipse
+  amavasya:
+    detect: Sun-Moon conjunction (end of tithi 30)
+    store: [exact_time, sign, nakshatra, house_from_moon, house_from_lagna]
+    interpretation:
+      - rule: Amavasya is unsuitable for starting auspicious work; suited to rest, reflection and ancestors.
+        source: [{id: bhat, ref: "ch. V"}]
+        status: verified
+      - rule: The house it falls in (from Moon and Lagna) shows the area of life to reset in the coming month.
+        status: app_setting
+    reminders_days_before: [0]
+  purnima:
+    detect: Sun-Moon opposition (end of tithi 15)
+    store: [exact_time, sign, nakshatra, house_from_moon, house_from_lagna]
+    interpretation:
+      - rule: The Moon is at full strength (Paksha Bala); the house shows what comes to fullness or visibility.
+        source: [{id: bphs, ref: "Shadbala, paksha bala"}]
+        status: to_verify
+    reminders_days_before: [0]
+  slow_planet_ingress:
+    planets: [jupiter, saturn, rahu, ketu]
+    detect: sidereal sign change
+    store: [planet, date, new_sign, house_from_moon, house_from_lagna, gochara_favourable, periods_started_or_ended]
+    reminders_days_before: [30, 3]
+    calendar: whole stay in the sign
+  fast_planet_ingress:
+    planets: [sun, mars, venus, mercury]
+    detect: sidereal sign change
+    store: [planet, date, new_sign, house_from_moon, gochara_favourable]
+    reminders_days_before: []
+    calendar: mention in the daily reading only
+  period_boundary:
+    covers: [sade_sati, ashtama_shani, kantaka_shani, mahadasha, antardasha]
+    reminders_days_before: [90, 30, 1]
+    calendar: long bar
+
+reminder_delivery:
+  first_version: email at 07:00 user local time
+  later: [browser push, ics calendar feed]
+  status: app_setting

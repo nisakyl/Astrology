@@ -1,0 +1,33 @@
+# System settings used by the engine.
+zodiac: sidereal
+ayanamsa:
+  value: lahiri            # Swiss Ephemeris SE_SIDM_LAHIRI (Chitrapaksha)
+  status: app_setting
+  note: Indian government standard and the default in Jagannatha Hora and Drik Panchang. Raman and KP are possible alternatives.
+house_system:
+  value: whole_sign        # the sign holding the Lagna is house 1, the next sign house 2, and so on
+  status: app_setting
+reference_points:          # transits are judged from these, in this order of weight
+  points:
+    - natal_moon_sign      # Chandra Lagna; the classical default for Gochara
+    - lagna
+    - natal_sun_sign
+  source: [{id: bhat, ref: "ch. XXI, p. 245"}]
+  status: verified
+lunar_nodes:
+  value: mean
+  status: app_setting
+  note: Mean node is the traditional Parashari choice. Switchable to true node; record which one each reading used.
+dasha_year_days:
+  value: 365.25
+  status: app_setting
+  note: Some astrologers use a 360-day savana year. Results must match Jagannatha Hora on the chosen setting.
+birth_time_unknown:
+  fallback_time: "12:00"
+  note: Without a birth time the Lagna and houses are unreliable. Use Moon-based rules only and say so in the reading.
+  status: app_setting
+orbs_degrees:              # used only for "exact contact" flags; Vedic rules are otherwise sign-based
+  station_on_natal_point: 1.0
+  eclipse_on_natal_point: 5.0
+  status: app_setting
+timezone_storage: UTC      # all event times stored in UTC, shown in the user's time zone

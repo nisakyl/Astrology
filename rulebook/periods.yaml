@@ -1,0 +1,53 @@
+# Long periods that shape months or years. Counted in Whole Signs from the natal Moon unless stated.
+periods:
+  sade_sati:
+    rule: Saturn transits the 12th, 1st and 2nd sign from the natal Moon (about 7.5 years, three phases of about 2.5 years).
+    phases: {rising: 12, peak: 1, setting: 2}
+    weight: high
+    modifiers:
+      - Lighter when Saturn is a functional benefic for the Lagna (Taurus, Libra, Capricorn, Aquarius Lagnas) or strong in Ashtakavarga.
+      - Heavier when Saturn stations on the natal Moon (komilla_vakri) or when the dasha lord is also afflicted.
+    source: [{id: bhat, ref: "p. 250 (Saturn in 12th and 1st difficult)"}, {id: komilla_vakri}]
+    status: secondary
+    note: Sade Sati as a named 7.5-year period is a later tradition built on the Gochara rule. Locate a classical passage before treating it as verified.
+  ashtama_shani:
+    rule: Saturn in the 8th from the natal Moon (about 2.5 years).
+    weight: high
+    source: [{id: bhat, ref: "p. 250"}]
+    status: verified
+  kantaka_shani:
+    rule: Saturn in the 4th from the natal Moon (Ardhashtama), and in the 7th and 10th from the Lagna (kendras).
+    weight: medium
+    source: [{id: bhat, ref: "p. 250, Saturn in 4th"}]
+    status: secondary
+  jupiter_sign_change:
+    rule: Jupiter's yearly change of sign; judge its new house from the Moon (favourable 2, 5, 7, 9, 11) and from the Lagna.
+    weight: medium
+    source: [{id: bhat, ref: "p. 246"}]
+    status: verified
+  rahu_ketu_axis_change:
+    rule: The nodes change sign about every 18 months; note the axis of houses they activate from the Moon and the Lagna.
+    weight: medium
+    source: [{id: bhat, ref: "p. 246"}]
+    status: verified
+  double_transit:
+    rule: >
+      A life area is ready to give results when transiting Jupiter AND transiting Saturn both influence
+      its house or that house's lord, by position, aspect or conjunction (counted from the Lagna, and
+      also from the Moon), and the running dasha or antardasha supports the same area.
+    aspects_used: {jupiter: [5, 7, 9], saturn: [3, 7, 10]}
+    retrograde_note: Some practitioners also count a retrograde planet as acting from its previous sign. Off by default.
+    example: Marriage is timed by both activating Lagna, 7th house, Lagna lord or 7th lord.
+    source: [{id: kn_rao_marriage, ref: "ch. 2, Parameter 4"}]
+    status: verified
+    weight: high
+
+ashtakavarga:
+  rule: >
+    Each planet's Bhinnashtakavarga gives 0-8 bindus per sign. A planet transiting a sign where it has
+    5 or more bindus gives good results, 4 is middling, 3 or fewer is weak, regardless of the Gochara house.
+    Sarvashtakavarga of 28 or more in a sign supports the house it represents.
+  use: Score every transit and event; a strong Ashtakavarga score softens a classically bad Gochara house.
+  calculation: BPHS Ashtakavarga chapters. The bindu tables are transcribed into the engine in step 2 and checked against Jagannatha Hora.
+  source: [{id: bphs}, {id: phaladeepika, ref: "ch. 23-24"}, {id: raman_ashtakavarga}]
+  status: to_verify

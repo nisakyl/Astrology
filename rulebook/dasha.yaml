@@ -1,0 +1,32 @@
+# Vimshottari dasha (120-year cycle).
+vimshottari:
+  source: [{id: bphs}, {id: bhat, ref: "ch. V pp. 54-56 (calculation); ch. XI p. 128 (Ududasas)"}]
+  status: verified
+  total_years: 120
+  order_and_years:        # fixed order; the cycle repeats
+    - {lord: ketu,    years: 7}
+    - {lord: venus,   years: 20}
+    - {lord: sun,     years: 6}
+    - {lord: moon,    years: 10}
+    - {lord: mars,    years: 7}
+    - {lord: rahu,    years: 18}
+    - {lord: jupiter, years: 16}
+    - {lord: saturn,  years: 19}
+    - {lord: mercury, years: 17}
+  starting_dasha: lord of the natal Moon's nakshatra (see basics.yaml)
+  balance_at_birth: >
+    remaining fraction of the Moon's nakshatra (degrees left / 13deg20min)
+    multiplied by the years of that nakshatra lord's dasha.
+  sub_periods:
+    antardasha: >
+      Within each mahadasha, sub-periods follow the same order starting with the mahadasha lord itself.
+      Length = mahadasha years x antardasha lord years / 120.
+    pratyantardasha: same proportion applied one level down.
+  verification: Must match Jagannatha Hora to the day for the test charts (config dasha_year_days).
+
+interpretation_weight:
+  rule: >
+    A transit gives strong results only when the running dasha or antardasha lord is connected
+    to the same house or planet. Dasha shows what is promised; transit shows when it ripens.
+  source: [{id: bhat, ref: "ch. XI, transit of dasa-lord"}, {id: kn_rao_marriage}]
+  status: secondary

@@ -1,0 +1,57 @@
+# English and Turkish terms. Sanskrit terms in the "keep" list stay untranslated in both languages,
+# with a short explanation the first time they appear in a reading.
+# Turkish wording to be reviewed by Nisa.
+keep_sanskrit: [Lagna, Nakshatra, Dasha, Mahadasha, Antardasha, Gochara, Sade Sati, Tara Bala, Chandra Bala, Chandrashtama, Amavasya, Purnima, Rahu, Ketu, Vedha, Ashtakavarga]
+
+terms:
+  vedic_astrology:  {en: Vedic astrology, tr: Vedik astroloji}
+  birth_chart:      {en: birth chart, tr: doğum haritası}
+  ascendant:        {en: ascendant (Lagna), tr: yükselen (Lagna)}
+  house:            {en: house, tr: ev}
+  sign:             {en: sign, tr: burç}
+  planet:           {en: planet, tr: gezegen}
+  transit:          {en: transit, tr: transit}
+  retrograde:       {en: retrograde, tr: retro}
+  station_retrograde: {en: stations retrograde, tr: retro hareketine başlıyor}
+  station_direct:   {en: stations direct, tr: düz harekete geçiyor}
+  solar_eclipse:    {en: solar eclipse, tr: Güneş tutulması}
+  lunar_eclipse:    {en: lunar eclipse, tr: Ay tutulması}
+  new_moon:         {en: new moon (Amavasya), tr: yeni ay (Amavasya)}
+  full_moon:        {en: full moon (Purnima), tr: dolunay (Purnima)}
+  lunar_mansion:    {en: lunar mansion (Nakshatra), tr: ay konağı (Nakshatra)}
+  planetary_period: {en: planetary period (Dasha), tr: gezegen dönemi (Dasha)}
+  exalted:          {en: exalted, tr: yüceltilmiş}
+  debilitated:      {en: debilitated, tr: düşüşte}
+  aspect:           {en: aspect, tr: bakış (açı)}
+  favourable:       {en: favourable, tr: olumlu}
+  challenging:      {en: challenging, tr: zorlayıcı}
+
+planets:
+  sun:     {en: Sun,     tr: Güneş}
+  moon:    {en: Moon,    tr: Ay}
+  mars:    {en: Mars,    tr: Mars}
+  mercury: {en: Mercury, tr: Merkür}
+  jupiter: {en: Jupiter, tr: Jüpiter}
+  venus:   {en: Venus,   tr: Venüs}
+  saturn:  {en: Saturn,  tr: Satürn}
+  rahu:    {en: Rahu (North Node), tr: Rahu (Kuzey Ay Düğümü)}
+  ketu:    {en: Ketu (South Node), tr: Ketu (Güney Ay Düğümü)}
+
+signs:
+  aries:       {en: Aries,       tr: Koç}
+  taurus:      {en: Taurus,      tr: Boğa}
+  gemini:      {en: Gemini,      tr: İkizler}
+  cancer:      {en: Cancer,      tr: Yengeç}
+  leo:         {en: Leo,         tr: Aslan}
+  virgo:       {en: Virgo,       tr: Başak}
+  libra:       {en: Libra,       tr: Terazi}
+  scorpio:     {en: Scorpio,     tr: Akrep}
+  sagittarius: {en: Sagittarius, tr: Yay}
+  capricorn:   {en: Capricorn,   tr: Oğlak}
+  aquarius:    {en: Aquarius,    tr: Kova}
+  pisces:      {en: Pisces,      tr: Balık}
+
+notes:
+  sidereal_signs: >
+    Sidereal signs are about 24 degrees behind Western (tropical) signs, so many users find their
+    "sign" is different. Explain this once during onboarding in both languages.

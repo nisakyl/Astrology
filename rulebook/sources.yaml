@@ -1,0 +1,103 @@
+# Every source a rule may cite. Tier 1 = classical, 2 = modern teacher, 3 = verification tool.
+sources:
+  - id: bphs
+    tier: 1
+    title: Brihat Parashara Hora Shastra
+    translator: R. Santhanam
+    url: https://archive.org/download/BPHSEnglish/BPHS%20-%201%20RSanthanam.pdf
+    url_vol2: https://archive.org/download/BPHSEnglish/BPHS%20-%202%20RSanthanam.pdf
+  - id: phaladeepika
+    tier: 1
+    title: Phaladeepika
+    author: Mantreswara
+    translator: V. Subrahmanya Sastri (1950)
+    url: https://www.wisdomlib.org/hinduism/book/phaladeepika-by-mantreswara-text-and-translation/d/doc1621574.html
+    url_ch26: https://www.siva.sh/phaladeepika/26/26-30
+  - id: brihat_samhita
+    tier: 1
+    title: Brihat Samhita
+    author: Varahamihira
+    translator: N. Chidambaram Iyer (1884)
+    url: https://www.wisdomlib.org/hinduism/book/brihat-samhita/d/doc226721.html
+  - id: uttara_kalamrita
+    tier: 1
+    title: Uttara Kalamrita
+    author: Kalidasa
+    url: https://en.wikipedia.org/wiki/Uttara_Kalamrita
+  - id: saravali
+    tier: 1
+    title: Saravali
+    author: Kalyana Varma
+    translator: R. Santhanam
+  - id: brihat_jataka
+    tier: 1
+    title: Brihat Jataka
+    author: Varahamihira
+  - id: muhurta_chintamani
+    tier: 1
+    title: Muhurta Chintamani
+  - id: kalaprakasika
+    tier: 1
+    title: Kalaprakasika
+    note: Main source of B.V. Raman's Muhurtha.
+  - id: bhat
+    tier: 2
+    title: Fundamentals of Astrology
+    author: M. Ramakrishna Bhat
+    note: Uploaded by Nisa. Transits ch. XXI pp. 245-251.
+  - id: kn_rao_marriage
+    tier: 2
+    title: Astrology and Timing of Marriage
+    author: K.N. Rao and research group
+    url: https://ia803103.us.archive.org/9/items/1050-astrology-books/Astrology%20and%20Timing%20of%20Marriage_K.N.Rao.pdf
+    note: Double transit of Jupiter and Saturn, revealed by K.N. Rao in 1984.
+  - id: pvr_textbook
+    tier: 2
+    title: "Vedic Astrology: An Integrated Approach"
+    author: P.V.R. Narasimha Rao
+    url: https://www.vedicastrologer.org/articles/vedic_astro_textbook.pdf
+  - id: raman_ashtakavarga
+    tier: 2
+    title: Ashtakavarga System of Prediction
+    author: B.V. Raman
+  - id: raman_muhurtha
+    tier: 2
+    title: Muhurtha (Electional Astrology)
+    author: B.V. Raman
+  - id: komilla_vakri
+    tier: 2
+    title: Vakri Grahas - Retrograde Planets
+    author: Komilla Sutton
+    url: https://komilla.com/lib-vakri-grahas.html
+  - id: wiki_vakri
+    tier: 2
+    title: Vakri grahas (overview of classical views)
+    url: https://en.wikipedia.org/wiki/Vakri_grahas
+  - id: jh_tarabala
+    tier: 2
+    title: "Tara Bala and Chandra Bala: The Nine Taras"
+    url: https://jagannathhora.com/?p=31551
+  - id: light_on_life
+    tier: 2
+    title: "Light on Life: An Introduction to the Astrology of India"
+    author: Hart de Fouw and Robert Svoboda
+    note: Style reference for readable explanations.
+  - id: herring
+    tier: style_only
+    title: Essential Astrology
+    author: Amy Herring
+    note: Western and tropical. Not a rule source; used only for the warm, psychological tone of readings.
+  - id: jagannatha_hora
+    tier: 3
+    title: Jagannatha Hora (software)
+    note: Verifies charts, dashas, Ashtakavarga.
+  - id: drik_panchang
+    tier: 3
+    title: Drik Panchang
+    url: https://www.drikpanchang.com
+    note: Verifies eclipse, Amavasya, Purnima, station and ingress times.
+  - id: swiss_ephemeris
+    tier: 3
+    title: Swiss Ephemeris
+    url: https://www.astro.com/swisseph/swephinfo_e.htm
+    note: AGPL or paid Professional License.

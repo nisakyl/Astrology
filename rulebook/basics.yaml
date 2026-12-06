@@ -1,0 +1,68 @@
+# Fixed reference data. Status verified unless noted: standard values common to BPHS, Phaladeepika and Bhat.
+signs:  # index 1-12, sidereal
+  - {n: 1,  key: aries,       sanskrit: Mesha,     lord: mars}
+  - {n: 2,  key: taurus,      sanskrit: Vrishabha, lord: venus}
+  - {n: 3,  key: gemini,      sanskrit: Mithuna,   lord: mercury}
+  - {n: 4,  key: cancer,      sanskrit: Karka,     lord: moon}
+  - {n: 5,  key: leo,         sanskrit: Simha,     lord: sun}
+  - {n: 6,  key: virgo,       sanskrit: Kanya,     lord: mercury}
+  - {n: 7,  key: libra,       sanskrit: Tula,      lord: venus}
+  - {n: 8,  key: scorpio,     sanskrit: Vrischika, lord: mars}
+  - {n: 9,  key: sagittarius, sanskrit: Dhanu,     lord: jupiter}
+  - {n: 10, key: capricorn,   sanskrit: Makara,    lord: saturn}
+  - {n: 11, key: aquarius,    sanskrit: Kumbha,    lord: saturn}
+  - {n: 12, key: pisces,      sanskrit: Meena,     lord: jupiter}
+
+planets: [sun, moon, mars, mercury, jupiter, venus, saturn, rahu, ketu]
+
+exaltation:   # sign number and degree of deepest exaltation; debilitation is the opposite sign, same degree
+  sun:     {sign: 1,  degree: 10}
+  moon:    {sign: 2,  degree: 3}
+  mars:    {sign: 10, degree: 28}
+  mercury: {sign: 6,  degree: 15}
+  jupiter: {sign: 4,  degree: 5}
+  venus:   {sign: 12, degree: 27}
+  saturn:  {sign: 7,  degree: 20}
+  note: Rahu and Ketu exaltation signs differ between texts; not used for scoring.
+
+aspects:      # Vedic graha drishti, counted inclusively from the planet's sign
+  all_planets_full: [7]
+  special:
+    mars: [4, 8]
+    jupiter: [5, 9]
+    saturn: [3, 10]
+  source: [{id: phaladeepika, ref: "ch. 2, sloka 23"}]
+  status: verified
+  note: Aspects of Rahu and Ketu are disputed between texts and are not used.
+
+retrograde_capable: [mars, mercury, jupiter, venus, saturn]   # Sun and Moon never; mean nodes always retrograde
+
+nakshatra_span_degrees: 13.3333333333   # 13 deg 20 min
+nakshatras:   # index 1-27 from 0 deg sidereal Aries; lord drives Vimshottari dasha
+  - {n: 1,  name: Ashwini,           lord: ketu}
+  - {n: 2,  name: Bharani,           lord: venus}
+  - {n: 3,  name: Krittika,          lord: sun}
+  - {n: 4,  name: Rohini,            lord: moon}
+  - {n: 5,  name: Mrigashira,        lord: mars}
+  - {n: 6,  name: Ardra,             lord: rahu}
+  - {n: 7,  name: Punarvasu,         lord: jupiter}
+  - {n: 8,  name: Pushya,            lord: saturn}
+  - {n: 9,  name: Ashlesha,          lord: mercury}
+  - {n: 10, name: Magha,             lord: ketu}
+  - {n: 11, name: Purva Phalguni,    lord: venus}
+  - {n: 12, name: Uttara Phalguni,   lord: sun}
+  - {n: 13, name: Hasta,             lord: moon}
+  - {n: 14, name: Chitra,            lord: mars}
+  - {n: 15, name: Swati,             lord: rahu}
+  - {n: 16, name: Vishakha,          lord: jupiter}
+  - {n: 17, name: Anuradha,          lord: saturn}
+  - {n: 18, name: Jyeshtha,          lord: mercury}
+  - {n: 19, name: Mula,              lord: ketu}
+  - {n: 20, name: Purva Ashadha,     lord: venus}
+  - {n: 21, name: Uttara Ashadha,    lord: sun}
+  - {n: 22, name: Shravana,          lord: moon}
+  - {n: 23, name: Dhanishta,         lord: mars}
+  - {n: 24, name: Shatabhisha,       lord: rahu}
+  - {n: 25, name: Purva Bhadrapada,  lord: jupiter}
+  - {n: 26, name: Uttara Bhadrapada, lord: saturn}
+  - {n: 27, name: Revati,            lord: mercury}

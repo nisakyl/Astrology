@@ -1,0 +1,194 @@
+# Gochara: transits counted from the natal Moon's sign (house 1 = the Moon's sign, Whole Sign).
+# The same tables may be applied from the Lagna as a secondary view (bhat p. 245).
+# classical_results are the texts' own keywords. They are never shown verbatim:
+# readings translate them per interpretation_guidelines.md.
+
+source_default: [{id: bhat, ref: "ch. XXI pp. 245-250"}, {id: phaladeepika, ref: "ch. 26"}]
+
+planets:
+  sun:
+    favourable_houses: [3, 6, 10, 11]
+    time_in_sign: "1 month"
+    most_potent: {degrees: "0-10", text: "first 5 days"}
+    vedha: {3: 9, 6: 12, 10: 4, 11: 5}
+    classical_results:
+      1: fatigue, loss of money, irritability, illness, tiring journeys
+      2: loss of wealth, unhappiness, risk of being deceived
+      3: good position, strong income, health, victory over rivals
+      4: ailments, unhappiness, distance from spouse and family
+      5: mental agitation, frequent illness, confusion
+      6: end of illness, enemies and grief
+      7: tiring journeys, stomach trouble, humiliation
+      8: illness, fear, quarrels, trouble from authorities
+      9: danger, humiliation, separation from relatives, mental pain
+      10: success in a major undertaking
+      11: good position, honour, wealth, recovery from illness
+      12: strain, loss of money, quarrels with friends, fever
+  moon:
+    favourable_houses: [1, 3, 6, 7, 10, 11]
+    time_in_sign: "about 2.25 days"
+    most_potent: {degrees: "20-30", text: "last 3 ghatis"}
+    vedha: {1: 5, 3: 9, 6: 12, 7: 2, 10: 4, 11: 8}
+    classical_results:
+      1: rise of fortune
+      2: loss of money
+      3: success
+      4: fear
+      5: sorrow
+      6: good health
+      7: happiness and comfort
+      8: untoward events
+      9: sickness
+      10: desires fulfilled
+      11: joy
+      12: expenditure
+  mars:
+    favourable_houses: [3, 6, 11]
+    time_in_sign: "about 2 months"
+    most_potent: {degrees: "0-10", text: "first 8 days"}
+    vedha: {3: 12, 6: 9, 11: 5}
+    classical_results:
+      1: mental grief, separation from family, heat and blood disorders
+      2: fear, harsh words or arguments, loss of wealth
+      3: victory, gains, great joy
+      4: loss of position, stomach trouble, sorrow over family
+      5: fever, wrong desires, worry over children, family quarrels
+      6: end of conflicts, recovery, victory, financial gain, success
+      7: misunderstandings with spouse, eye and stomach trouble
+      8: fever, bleeding, loss of wealth and honour
+      9: humiliation through loss, weakness and low vitality
+      10: wrong actions, obstacles to projects, physical strain
+      11: wealth, health, gain of property
+      12: loss of wealth, heat, fever
+  mercury:
+    favourable_houses: [2, 4, 6, 8, 10, 11]
+    time_in_sign: "about 1 month"
+    most_potent: {degrees: "0-30", text: "throughout"}
+    vedha: {2: 5, 4: 3, 6: 9, 8: 1, 10: 8, 11: 12}
+    classical_results:
+      1: loss of money
+      2: wealth
+      3: fear of enemies
+      4: gain of wealth
+      5: quarrels with spouse and children
+      6: victory
+      7: obstruction
+      8: children and earnings
+      9: impediments
+      10: all-round happiness
+      11: progress
+      12: fear of defeat
+  jupiter:
+    favourable_houses: [2, 5, 7, 9, 11]
+    time_in_sign: "about 1 year"
+    most_potent: {degrees: "10-20", text: "2 months in the middle"}
+    vedha: {2: 12, 5: 4, 7: 3, 9: 10, 11: 8}
+    classical_results:
+      1: leaving one's place, loss of wealth, hostility
+      2: wealth, family happiness, persuasive speech
+      3: loss of position, separation from loved ones, illness, obstacles at work
+      4: sorrow over relatives, humiliation
+      5: children, good company, favour from those in power
+      6: trouble from enemies and relatives, illness
+      7: auspicious journeys, happiness in marriage, children
+      8: needless travel, bad luck, loss of money
+      9: all-round prosperity, joy, good fortune
+      10: trouble to property, position and children
+      11: children, position, honour
+      12: grief, risk to wealth
+  venus:
+    favourable_houses: [1, 2, 3, 4, 5, 8, 9, 11, 12]
+    time_in_sign: "about 1 month"
+    most_potent: {degrees: "10-20", text: "7 days in the middle"}
+    vedha: {1: 8, 2: 7, 3: 1, 4: 10, 5: 9, 8: 5, 9: 11, 11: 3, 12: 6}
+    classical_results:
+      1: enjoyment and pleasures
+      2: financial gain
+      3: progress and prosperity
+      4: more happiness and friends
+      5: children
+      6: adversity
+      7: trouble to spouse
+      8: wealth
+      9: happiness
+      10: quarrels
+      11: safety and security
+      12: good income
+  saturn:
+    favourable_houses: [3, 6, 11]
+    time_in_sign: "about 2.5 years"
+    most_potent: {degrees: "20-30", text: "last 6 months"}
+    vedha: {3: 12, 6: 9, 11: 5}
+    classical_results:
+      1: illness, grief
+      2: trouble to wealth and children
+      3: position, wealth, helpers
+      4: loss involving spouse, relatives and wealth
+      5: decline of prosperity, worry over children, low mental energy
+      6: all-round happiness
+      7: illness of spouse, long journeys, fear
+      8: losses, sickness
+      9: hardship, obstacles to spiritual practice, misery
+      10: wrong actions, loss of honour, sickness
+      11: happiness, many kinds of wealth, renown
+      12: tiring and fruitless work, loss through enemies, illness in family
+  rahu:
+    favourable_houses: [3, 6, 11]
+    time_in_sign: "about 1.5 years"
+    most_potent: {degrees: "0-30", text: "last 3 months"}
+    vedha: {3: 12, 6: 9, 11: 5}
+    classical_results:
+      1: serious health concerns
+      2: loss of wealth
+      3: happiness
+      4: sorrow
+      5: loss of money
+      6: happiness
+      7: loss
+      8: danger
+      9: loss
+      10: gain
+      11: happiness
+      12: loss
+  ketu:
+    same_as: rahu
+    favourable_houses: [3, 6, 11]
+    time_in_sign: "about 1.5 years"
+    most_potent: {degrees: "0-30", text: "last 3 months"}
+    vedha: {3: 12, 6: 9, 11: 5}
+
+vedha_rules:
+  rule: >
+    A favourable transit of planet P in house H (from the natal Moon) is cancelled while any other planet
+    occupies the vedha house V. Unfavourable results are cancelled the same way: a planet in an
+    unfavourable house V is obstructed by a planet in its paired house H.
+  exceptions:
+    - "No vedha between Sun and Saturn (father and son)."
+    - "No vedha between Moon and Mercury (mother and son)."
+  source: [{id: bhat, ref: "p. 247, Table of Vedha"}, {id: phaladeepika, ref: "ch. 26"}]
+  status: verified
+  note: Saturn, Rahu and Ketu use the Mars vedha table (bhat p. 247).
+
+general_cautions:
+  - rule: Sun, Mars, Jupiter and Saturn in the 12th, 8th and 1st from the natal Moon are difficult transits.
+    source: [{id: bhat, ref: "p. 250"}]
+    status: verified
+  - rule: >
+      Especially sensitive: Moon in 8th, Mars in 7th, Rahu in 9th, Venus in 6th, Jupiter in 3rd,
+      Sun in 5th, Saturn in 1st, Mercury in 4th (from the natal Moon).
+    source: [{id: bhat, ref: "p. 250"}]
+    status: verified
+  - rule: >
+      A transit's good result is weakened when the planet is aspected by a malefic or an enemy,
+      and a bad result is softened when aspected by a benefic.
+    source: [{id: phaladeepika, ref: "ch. 26, sloka 30"}]
+    status: verified
+
+nakshatra_vedha:
+  rule: >
+    Sensitive stars counted from the birth nakshatra (1 = birth star): 1, 3, 5, 7, 10, 19, 23.
+    Malefics transiting them call for care; benefics transiting them bring delays rather than harm.
+    Ingresses, eclipses and sankrantis falling on the birth star are flagged.
+  source: [{id: phaladeepika, ref: "ch. 26, slokas 26-29"}]
+  status: verified
+  note: The full Saptashalaka chakra (Phaladeepika 26.26) is a later enhancement.
