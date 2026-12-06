@@ -111,8 +111,10 @@ export async function POST(request: Request) {
     cache.set(key, reading);
     return Response.json(reading);
   } catch (error) {
+    if (error instanceof Anthropic.AuthenticationError) console.error("reading: API key rejected");
     if (error instanceof Anthropic.AuthenticationError) return Response.json({ error: "bad_api_key" }, { status: 503 });
     if (error instanceof Anthropic.RateLimitError) return Response.json({ error: "rate_limited" }, { status: 429 });
+    if (error instanceof Anthropic.APIError) console.error("reading: Claude API error", error.status, error.message);
     if (error instanceof Anthropic.APIError) return Response.json({ error: `api_${error.status}` }, { status: 502 });
     if (error instanceof SyntaxError) return Response.json({ error: "bad_json" }, { status: 502 });
     throw error;

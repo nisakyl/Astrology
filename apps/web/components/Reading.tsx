@@ -40,7 +40,7 @@ const birthOf = (p: Profile) => ({
 
 function Problem({ error, kind, event }: { error: string; kind: "daily" | "event"; event?: AstroEvent }) {
   const s = t(useProfile().lang);
-  if (error === "no_api_key") return <AskClaude kind={kind} event={event} />;
+  if (error !== "engine_unreachable") return <AskClaude kind={kind} event={event} />;
   return <p className="rounded-xl border border-dashed border-line p-3 text-sm text-mist">{s.readingError}</p>;
 }
 
@@ -106,7 +106,8 @@ export function DailyReadingCard() {
   const { lang } = useProfile();
   const s = t(lang);
   const { reading: r, error } = useReading<DailyReading>("daily");
-  if (error === "no_api_key") return <AskClaude kind="daily" />;
+  // No key, or the API failed (for example no credits): fall back to the free claude.ai path.
+  if (error && error !== "engine_unreachable") return <AskClaude kind="daily" />;
   const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "short" });
   return (
     <Card title={s.readingTitle}>
